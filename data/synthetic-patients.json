@@ -1,0 +1,192 @@
+[
+  {
+    "id": "PT-001",
+    "source": "hospital_ehr",
+    "demographics": {
+      "name": "Sarah Chen",
+      "age": 67,
+      "sex": "female",
+      "weight": 72,
+      "height": 163,
+      "ethnicity": "Asian"
+    },
+    "conditions": [
+      { "code": "E11", "name": "type_2_diabetes", "status": "active", "diagnosedDate": "2018-03-15" },
+      { "code": "I10", "name": "hypertension", "status": "active", "diagnosedDate": "2015-08-22" },
+      { "code": "I48", "name": "atrial_fibrillation", "status": "active", "diagnosedDate": "2022-01-10" },
+      { "code": "I25.1", "name": "coronary_artery_disease", "status": "active", "diagnosedDate": "2021-06-05" }
+    ],
+    "medications": [
+      { "name": "metformin", "dose": 1000, "unit": "mg", "frequency": "twice daily", "dailyDose": 2000, "prescriber": "Dr. Patel" },
+      { "name": "lisinopril", "dose": 20, "unit": "mg", "frequency": "once daily", "dailyDose": 20, "prescriber": "Dr. Patel" },
+      { "name": "warfarin", "dose": 5, "unit": "mg", "frequency": "once daily", "dailyDose": 5, "prescriber": "Dr. Kim" },
+      { "name": "aspirin", "dose": 81, "unit": "mg", "frequency": "once daily", "dailyDose": 81, "prescriber": "Dr. Garcia" },
+      { "name": "atorvastatin", "dose": 40, "unit": "mg", "frequency": "once daily", "dailyDose": 40, "prescriber": "Dr. Patel" }
+    ],
+    "labResults": [
+      { "test": "HbA1c", "value": 7.2, "unit": "%", "date": "2025-11-15", "referenceRange": "< 7.0" },
+      { "test": "INR", "value": 2.8, "unit": "", "date": "2025-12-01", "referenceRange": "2.0-3.0" },
+      { "test": "eGFR", "value": 65, "unit": "mL/min/1.73m2", "date": "2025-11-15", "referenceRange": "> 60" },
+      { "test": "LDL", "value": 95, "unit": "mg/dL", "date": "2025-11-15", "referenceRange": "< 70" },
+      { "test": "potassium", "value": 4.8, "unit": "mEq/L", "date": "2025-11-20", "referenceRange": "3.5-5.0" }
+    ],
+    "allergies": ["penicillin"],
+    "notes": "Patient with multiple cardiac risk factors. Dual antithrombotic therapy raises bleeding concern."
+  },
+  {
+    "id": "PT-002",
+    "source": "clinic_records",
+    "demographics": {
+      "name": "James Rodriguez",
+      "age": 45,
+      "sex": "male",
+      "weight": 88,
+      "height": 178,
+      "ethnicity": "Hispanic"
+    },
+    "conditions": [
+      { "code": "F32", "name": "major_depressive_disorder", "status": "active", "diagnosedDate": "2020-06-12" },
+      { "code": "M54.5", "name": "chronic_low_back_pain", "status": "active", "diagnosedDate": "2019-02-28" },
+      { "code": "K21", "name": "gastroesophageal_reflux", "status": "active", "diagnosedDate": "2021-09-14" }
+    ],
+    "medications": [
+      { "name": "fluoxetine", "dose": 40, "unit": "mg", "frequency": "once daily", "dailyDose": 40, "prescriber": "Dr. Thompson" },
+      { "name": "tramadol", "dose": 100, "unit": "mg", "frequency": "three times daily", "dailyDose": 300, "prescriber": "Dr. Nguyen" },
+      { "name": "omeprazole", "dose": 20, "unit": "mg", "frequency": "once daily", "dailyDose": 20, "prescriber": "Dr. Thompson" }
+    ],
+    "labResults": [
+      { "test": "CBC", "value": "normal", "unit": "", "date": "2025-10-20", "referenceRange": "normal" },
+      { "test": "CMP", "value": "normal", "unit": "", "date": "2025-10-20", "referenceRange": "normal" }
+    ],
+    "allergies": [],
+    "notes": "CRITICAL: Serotonin syndrome risk from fluoxetine + tramadol combination. Different prescribers unaware of each other's prescriptions."
+  },
+  {
+    "id": "PT-003",
+    "source": "hospital_ehr",
+    "demographics": {
+      "name": "Eleanor Williams",
+      "age": 78,
+      "sex": "female",
+      "weight": 65,
+      "height": 155,
+      "ethnicity": "African American"
+    },
+    "conditions": [
+      { "code": "I50", "name": "heart_failure", "status": "active", "diagnosedDate": "2019-11-03" },
+      { "code": "N18.3", "name": "chronic_kidney_disease", "status": "active", "diagnosedDate": "2020-04-18" },
+      { "code": "M19", "name": "osteoarthritis", "status": "active", "diagnosedDate": "2017-07-22" }
+    ],
+    "medications": [
+      { "name": "digoxin", "dose": 0.25, "unit": "mg", "frequency": "once daily", "dailyDose": 0.25, "prescriber": "Dr. Chen" },
+      { "name": "furosemide", "dose": 40, "unit": "mg", "frequency": "twice daily", "dailyDose": 80, "prescriber": "Dr. Chen" },
+      { "name": "ibuprofen", "dose": 800, "unit": "mg", "frequency": "three times daily", "dailyDose": 2400, "prescriber": "Dr. Martinez" },
+      { "name": "spironolactone", "dose": 25, "unit": "mg", "frequency": "once daily", "dailyDose": 25, "prescriber": "Dr. Chen" }
+    ],
+    "labResults": [
+      { "test": "eGFR", "value": 38, "unit": "mL/min/1.73m2", "date": "2025-11-01", "referenceRange": "> 60" },
+      { "test": "potassium", "value": 5.3, "unit": "mEq/L", "date": "2025-11-01", "referenceRange": "3.5-5.0" },
+      { "test": "BNP", "value": 450, "unit": "pg/mL", "date": "2025-11-01", "referenceRange": "< 100" },
+      { "test": "digoxin_level", "value": 2.1, "unit": "ng/mL", "date": "2025-11-01", "referenceRange": "0.5-2.0" }
+    ],
+    "allergies": ["sulfa"],
+    "notes": "High-risk elderly patient. NSAID use with CKD is dangerous. Digoxin level borderline toxic. Potassium elevated with spironolactone."
+  },
+  {
+    "id": "PT-004",
+    "source": "clinic_records",
+    "demographics": {
+      "name": "Michael Johnson",
+      "age": 52,
+      "sex": "male",
+      "weight": 95,
+      "height": 182,
+      "ethnicity": "Caucasian"
+    },
+    "conditions": [
+      { "code": "I10", "name": "hypertension", "status": "active", "diagnosedDate": "2016-05-10" },
+      { "code": "J45", "name": "asthma", "status": "active", "diagnosedDate": "2005-01-15" },
+      { "code": "E78", "name": "hyperlipidemia", "status": "active", "diagnosedDate": "2018-09-20" }
+    ],
+    "medications": [
+      { "name": "metoprolol", "dose": 50, "unit": "mg", "frequency": "twice daily", "dailyDose": 100, "prescriber": "Dr. Williams" },
+      { "name": "atorvastatin", "dose": 20, "unit": "mg", "frequency": "once daily", "dailyDose": 20, "prescriber": "Dr. Williams" },
+      { "name": "albuterol", "dose": 2, "unit": "puffs", "frequency": "as needed", "dailyDose": null, "prescriber": "Dr. Lee" },
+      { "name": "amlodipine", "dose": 5, "unit": "mg", "frequency": "once daily", "dailyDose": 5, "prescriber": "Dr. Williams" }
+    ],
+    "labResults": [
+      { "test": "LDL", "value": 110, "unit": "mg/dL", "date": "2025-10-15", "referenceRange": "< 100" },
+      { "test": "FEV1", "value": 72, "unit": "% predicted", "date": "2025-09-01", "referenceRange": "> 80" }
+    ],
+    "allergies": [],
+    "notes": "Beta-blocker prescribed for hypertension in a patient with documented asthma. Drug-condition conflict."
+  },
+  {
+    "id": "PT-005",
+    "source": "pharmacy_system",
+    "demographics": {
+      "name": "Maria Santos",
+      "age": 34,
+      "sex": "female",
+      "weight": null,
+      "height": null,
+      "ethnicity": "Hispanic"
+    },
+    "conditions": [
+      { "code": "E11", "name": "type_2_diabetes", "status": "active", "diagnosedDate": "2023-01-20" },
+      { "code": null, "name": "possible_hypertension", "status": "suspected", "diagnosedDate": null }
+    ],
+    "medications": [
+      { "name": "metformin", "dose": 500, "unit": "mg", "frequency": null, "dailyDose": null, "prescriber": null },
+      { "name": "unknown_medication", "dose": null, "unit": null, "frequency": "once daily", "dailyDose": null, "prescriber": "Dr. Unknown" }
+    ],
+    "labResults": [],
+    "allergies": null,
+    "notes": "EDGE CASE: Incomplete record from pharmacy system. Missing weight, height, medication details, lab results, and allergy information."
+  },
+  {
+    "id": "PT-006",
+    "source": "hospital_ehr",
+    "demographics": {
+      "name": "Robert Kim",
+      "age": 71,
+      "sex": "male",
+      "weight": 80,
+      "height": 170,
+      "ethnicity": "Asian"
+    },
+    "conditions": [
+      { "code": "I48", "name": "atrial_fibrillation", "status": "active", "diagnosedDate": "2017-03-10" },
+      { "code": "I50", "name": "heart_failure", "status": "active", "diagnosedDate": "2019-08-15" },
+      { "code": "E11", "name": "type_2_diabetes", "status": "active", "diagnosedDate": "2012-06-01" },
+      { "code": "N18.3", "name": "chronic_kidney_disease", "status": "active", "diagnosedDate": "2021-02-14" },
+      { "code": "M19", "name": "osteoarthritis", "status": "active", "diagnosedDate": "2015-11-20" },
+      { "code": "K21", "name": "gastroesophageal_reflux", "status": "active", "diagnosedDate": "2018-04-05" },
+      { "code": "I10", "name": "hypertension", "status": "active", "diagnosedDate": "2010-01-15" },
+      { "code": "F32", "name": "major_depressive_disorder", "status": "active", "diagnosedDate": "2022-09-01" }
+    ],
+    "medications": [
+      { "name": "warfarin", "dose": 7.5, "unit": "mg", "frequency": "once daily", "dailyDose": 7.5, "prescriber": "Dr. Park" },
+      { "name": "digoxin", "dose": 0.25, "unit": "mg", "frequency": "once daily", "dailyDose": 0.25, "prescriber": "Dr. Park" },
+      { "name": "metformin", "dose": 1000, "unit": "mg", "frequency": "twice daily", "dailyDose": 2000, "prescriber": "Dr. Singh" },
+      { "name": "lisinopril", "dose": 20, "unit": "mg", "frequency": "once daily", "dailyDose": 20, "prescriber": "Dr. Park" },
+      { "name": "spironolactone", "dose": 25, "unit": "mg", "frequency": "once daily", "dailyDose": 25, "prescriber": "Dr. Park" },
+      { "name": "furosemide", "dose": 40, "unit": "mg", "frequency": "once daily", "dailyDose": 40, "prescriber": "Dr. Park" },
+      { "name": "naproxen", "dose": 500, "unit": "mg", "frequency": "twice daily", "dailyDose": 1000, "prescriber": "Dr. Martinez" },
+      { "name": "omeprazole", "dose": 20, "unit": "mg", "frequency": "once daily", "dailyDose": 20, "prescriber": "Dr. Singh" },
+      { "name": "sertraline", "dose": 100, "unit": "mg", "frequency": "once daily", "dailyDose": 100, "prescriber": "Dr. Thompson" },
+      { "name": "atorvastatin", "dose": 40, "unit": "mg", "frequency": "once daily", "dailyDose": 40, "prescriber": "Dr. Park" }
+    ],
+    "labResults": [
+      { "test": "HbA1c", "value": 8.1, "unit": "%", "date": "2025-11-10", "referenceRange": "< 7.0" },
+      { "test": "INR", "value": 3.5, "unit": "", "date": "2025-12-01", "referenceRange": "2.0-3.0" },
+      { "test": "eGFR", "value": 35, "unit": "mL/min/1.73m2", "date": "2025-11-10", "referenceRange": "> 60" },
+      { "test": "potassium", "value": 5.6, "unit": "mEq/L", "date": "2025-11-20", "referenceRange": "3.5-5.0" },
+      { "test": "BNP", "value": 580, "unit": "pg/mL", "date": "2025-11-10", "referenceRange": "< 100" },
+      { "test": "creatinine", "value": 1.8, "unit": "mg/dL", "date": "2025-11-10", "referenceRange": "0.7-1.2" },
+      { "test": "digoxin_level", "value": 1.9, "unit": "ng/mL", "date": "2025-12-01", "referenceRange": "0.5-2.0" }
+    ],
+    "allergies": ["penicillin", "codeine"],
+    "notes": "POLYPHARMACY HIGH-RISK: 10 medications, 8 conditions, multiple prescribers. Multiple drug-drug and drug-condition interactions expected. CKD with NSAID use, hyperkalemia with ACE-I + spironolactone, elevated INR on warfarin + NSAID."
+  }
+]
