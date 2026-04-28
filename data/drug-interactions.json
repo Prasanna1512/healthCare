@@ -1,0 +1,201 @@
+{
+  "drugClasses": {
+    "nsaids": ["ibuprofen", "naproxen", "diclofenac", "celecoxib", "indomethacin", "meloxicam", "ketorolac"],
+    "anticoagulants": ["warfarin", "heparin", "enoxaparin"],
+    "doacs": ["rivaroxaban", "apixaban", "dabigatran", "edoxaban"],
+    "antiplatelets": ["aspirin", "clopidogrel", "ticagrelor", "prasugrel"],
+    "beta_blockers": ["metoprolol", "propranolol", "atenolol", "carvedilol", "bisoprolol", "nadolol"],
+    "ace_inhibitors": ["lisinopril", "enalapril", "ramipril", "captopril", "benazepril", "fosinopril"],
+    "arbs": ["losartan", "valsartan", "irbesartan", "candesartan", "olmesartan"],
+    "statins": ["atorvastatin", "simvastatin", "rosuvastatin", "pravastatin", "lovastatin"],
+    "ssris": ["sertraline", "fluoxetine", "paroxetine", "citalopram", "escitalopram"],
+    "maois": ["phenelzine", "tranylcypromine", "isocarboxazid", "selegiline"],
+    "ppis": ["omeprazole", "lansoprazole", "pantoprazole", "esomeprazole", "rabeprazole"],
+    "potassium_sparing_diuretics": ["spironolactone", "eplerenone", "amiloride", "triamterene"],
+    "loop_diuretics": ["furosemide", "bumetanide", "torsemide"],
+    "calcium_channel_blockers": ["amlodipine", "diltiazem", "verapamil", "nifedipine"],
+    "opioids": ["tramadol", "codeine", "morphine", "oxycodone", "hydrocodone", "fentanyl"],
+    "fluoroquinolones": ["ciprofloxacin", "levofloxacin", "moxifloxacin"],
+    "macrolides": ["clarithromycin", "erythromycin", "azithromycin"],
+    "fibrates": ["gemfibrozil", "fenofibrate"],
+    "nitrates": ["nitroglycerin", "isosorbide_mononitrate", "isosorbide_dinitrate"],
+    "pde5_inhibitors": ["sildenafil", "tadalafil", "vardenafil"],
+    "thiazolidinediones": ["pioglitazone", "rosiglitazone"]
+  },
+  "interactions": [
+    {
+      "drug1": "warfarin",
+      "drug2": "aspirin",
+      "severity": "high",
+      "severityScore": 8,
+      "mechanism": "Warfarin inhibits clotting factor synthesis while aspirin inhibits platelet aggregation via COX-1. Combined anticoagulant and antiplatelet effects synergistically increase hemorrhagic risk.",
+      "effect": "Significantly increased risk of major bleeding including GI and intracranial hemorrhage",
+      "recommendation": "Avoid combination unless specifically indicated (e.g., mechanical heart valve with recent ACS). If used, monitor INR weekly and maintain in lower therapeutic range. Consider PPI co-therapy for GI protection.",
+      "evidence": "WOEST Trial, FDA Black Box Warning, ACC/AHA Guidelines 2023"
+    },
+    {
+      "drug1": "fluoxetine",
+      "drug2": "tramadol",
+      "severity": "critical",
+      "severityScore": 10,
+      "mechanism": "Both fluoxetine (SSRI) and tramadol (SNRI activity) increase serotonin levels. Combined use can cause dangerous serotonin accumulation in the CNS.",
+      "effect": "Risk of serotonin syndrome — a potentially fatal condition with hyperthermia, rigidity, myoclonus, autonomic instability, and altered mental status",
+      "recommendation": "AVOID combination. Use alternative analgesic without serotonergic activity. If serotonin syndrome suspected, discontinue both drugs immediately and provide supportive care.",
+      "evidence": "FDA Safety Communication 2016, Boyer & Shannon NEJM 2005"
+    },
+    {
+      "drug1": "digoxin",
+      "drug2": "amiodarone",
+      "severity": "high",
+      "severityScore": 8,
+      "mechanism": "Amiodarone inhibits P-glycoprotein and CYP3A4, reducing digoxin clearance by approximately 50%. This leads to digoxin accumulation and toxicity.",
+      "effect": "Digoxin toxicity — nausea, vomiting, visual disturbances, cardiac arrhythmias (potentially fatal)",
+      "recommendation": "If combination necessary, reduce digoxin dose by 50% when initiating amiodarone. Monitor serum digoxin levels closely. Target digoxin level 0.5-0.9 ng/mL.",
+      "evidence": "Pharmacokinetic studies, ACC/AHA Heart Failure Guidelines"
+    },
+    {
+      "drug1": "clopidogrel",
+      "drug2": "omeprazole",
+      "severity": "moderate",
+      "severityScore": 5,
+      "mechanism": "Omeprazole inhibits CYP2C19, which is required to convert clopidogrel (a prodrug) to its active metabolite. This reduces clopidogrel's antiplatelet effect.",
+      "effect": "Reduced antiplatelet efficacy of clopidogrel, potentially increasing risk of cardiovascular events including stent thrombosis",
+      "recommendation": "Switch to pantoprazole (minimal CYP2C19 interaction) or use H2 blocker for gastroprotection. Separate dosing by 12 hours if PPI is required.",
+      "evidence": "FDA Drug Safety Communication 2009, COGENT Trial"
+    },
+    {
+      "drug1": "lithium",
+      "drug2": "ibuprofen",
+      "severity": "high",
+      "severityScore": 8,
+      "mechanism": "NSAIDs reduce renal prostaglandin synthesis, decreasing renal blood flow and lithium clearance. This causes lithium accumulation to toxic levels.",
+      "effect": "Lithium toxicity — tremor, ataxia, confusion, seizures, renal damage, cardiac arrhythmias",
+      "recommendation": "Avoid NSAIDs in patients on lithium. Use acetaminophen for analgesia. If NSAID is essential, monitor lithium levels every 3-5 days and adjust dose.",
+      "evidence": "Multiple pharmacokinetic studies, Clinical Pharmacology references"
+    },
+    {
+      "drug1": "methotrexate",
+      "drug2": "trimethoprim",
+      "severity": "high",
+      "severityScore": 9,
+      "mechanism": "Both drugs inhibit folate metabolism through different mechanisms (DHFR inhibition). Combined antifolate effect causes severe bone marrow suppression.",
+      "effect": "Pancytopenia, severe bone marrow suppression, potentially fatal aplastic anemia",
+      "recommendation": "AVOID combination. Use alternative antibiotic. If unavoidable, increase folic acid supplementation, monitor CBC every 2-3 days, and limit trimethoprim duration.",
+      "evidence": "Multiple case reports, FDA labeling"
+    },
+    {
+      "drug1": "simvastatin",
+      "drug2": "gemfibrozil",
+      "severity": "high",
+      "severityScore": 8,
+      "mechanism": "Gemfibrozil inhibits glucuronidation and hepatic uptake of statins via OATP1B1 transporter. This dramatically increases statin plasma concentrations.",
+      "effect": "Rhabdomyolysis — muscle breakdown with myoglobin release, potential acute kidney injury and death",
+      "recommendation": "AVOID combination. If fibrate needed with statin, use fenofibrate instead (lower interaction risk). Limit simvastatin to 10mg if combination unavoidable.",
+      "evidence": "FDA Safety Communication, FIELD Trial subanalysis"
+    },
+    {
+      "drug1": "ciprofloxacin",
+      "drug2": "theophylline",
+      "severity": "moderate",
+      "severityScore": 6,
+      "mechanism": "Ciprofloxacin inhibits CYP1A2, the primary enzyme metabolizing theophylline. This increases theophylline levels by 15-30%.",
+      "effect": "Theophylline toxicity — nausea, seizures, cardiac arrhythmias",
+      "recommendation": "Reduce theophylline dose by 30-50%. Monitor serum theophylline levels. Consider alternative antibiotic (azithromycin has minimal interaction).",
+      "evidence": "Pharmacokinetic studies, FDA labeling"
+    },
+    {
+      "drug1": "metformin",
+      "drug2": "contrast_dye",
+      "severity": "moderate",
+      "severityScore": 6,
+      "mechanism": "Iodinated contrast can cause acute kidney injury, impairing metformin excretion and leading to dangerous lactic acid accumulation.",
+      "effect": "Metformin-associated lactic acidosis (MALA) — a rare but life-threatening complication",
+      "recommendation": "Hold metformin 48 hours before and after iodinated contrast administration. Check renal function (eGFR) before resuming. Resume only if eGFR stable.",
+      "evidence": "ACR Manual on Contrast Media, ADA Standards of Care"
+    },
+    {
+      "drug1": "atorvastatin",
+      "drug2": "clarithromycin",
+      "severity": "moderate",
+      "severityScore": 6,
+      "mechanism": "Clarithromycin is a potent CYP3A4 inhibitor. Atorvastatin is partially metabolized by CYP3A4. Inhibition increases statin exposure ~4-fold.",
+      "effect": "Increased risk of statin-related myopathy and rhabdomyolysis",
+      "recommendation": "Temporarily suspend statin during short-course macrolide therapy. Use azithromycin as alternative (minimal CYP3A4 inhibition). If combination needed, use pravastatin.",
+      "evidence": "Pharmacokinetic studies, FDA guidance"
+    }
+  ],
+  "classInteractions": [
+    {
+      "class1": "nsaids",
+      "class2": "anticoagulants",
+      "severity": "high",
+      "severityScore": 7,
+      "mechanism": "NSAIDs impair platelet function and can cause GI erosions. Combined with anticoagulants, this creates dual pathways to hemorrhage.",
+      "effect": "Increased risk of bleeding, especially GI hemorrhage",
+      "recommendation": "Avoid combination. Use acetaminophen for pain. If NSAID essential, use lowest dose for shortest duration with PPI co-therapy."
+    },
+    {
+      "class1": "ssris",
+      "class2": "maois",
+      "severity": "critical",
+      "severityScore": 10,
+      "mechanism": "MAOIs prevent serotonin breakdown while SSRIs block serotonin reuptake. Combined effect causes catastrophic serotonin accumulation.",
+      "effect": "Serotonin syndrome — potentially fatal hyperthermia, rigidity, cardiovascular collapse",
+      "recommendation": "ABSOLUTELY CONTRAINDICATED. Allow 2-week washout between MAOI and SSRI (5 weeks for fluoxetine due to long half-life)."
+    },
+    {
+      "class1": "ace_inhibitors",
+      "class2": "potassium_sparing_diuretics",
+      "severity": "high",
+      "severityScore": 7,
+      "mechanism": "ACE inhibitors reduce aldosterone secretion, decreasing potassium excretion. Potassium-sparing diuretics further reduce potassium loss. Combined effect causes dangerous potassium retention.",
+      "effect": "Hyperkalemia — muscle weakness, cardiac arrhythmias, cardiac arrest",
+      "recommendation": "If combination required (e.g., heart failure), start with low doses and monitor potassium levels every 1-2 weeks initially. Maintain K+ < 5.0 mEq/L."
+    },
+    {
+      "class1": "nsaids",
+      "class2": "ace_inhibitors",
+      "severity": "moderate",
+      "severityScore": 5,
+      "mechanism": "NSAIDs inhibit renal prostaglandins that mediate the vasodilatory effect of ACE inhibitors. This blunts blood pressure reduction and increases renal vasoconstriction.",
+      "effect": "Reduced antihypertensive efficacy and increased risk of acute kidney injury, especially in volume-depleted patients",
+      "recommendation": "Avoid long-term combination. Monitor blood pressure and renal function. Use acetaminophen instead of NSAID when possible."
+    },
+    {
+      "class1": "nitrates",
+      "class2": "pde5_inhibitors",
+      "severity": "critical",
+      "severityScore": 10,
+      "mechanism": "Both drugs increase cGMP-mediated vasodilation. PDE5 inhibitors prevent cGMP breakdown while nitrates increase cGMP production. Combined vasodilation is profound and unpredictable.",
+      "effect": "Severe refractory hypotension — potentially fatal cardiovascular collapse",
+      "recommendation": "ABSOLUTELY CONTRAINDICATED. Allow 24-48 hours between PDE5 inhibitor and nitrate use. No exceptions."
+    },
+    {
+      "class1": "ssris",
+      "class2": "anticoagulants",
+      "severity": "moderate",
+      "severityScore": 5,
+      "mechanism": "SSRIs deplete platelet serotonin stores, impairing platelet aggregation. When combined with anticoagulants, bleeding risk is additive.",
+      "effect": "Increased risk of bleeding, particularly GI hemorrhage",
+      "recommendation": "Monitor for signs of bleeding. Consider gastroprotection with PPI. Use SSRI with lowest serotonin transporter affinity if possible."
+    },
+    {
+      "class1": "statins",
+      "class2": "fibrates",
+      "severity": "high",
+      "severityScore": 7,
+      "mechanism": "Fibrates (especially gemfibrozil) impair statin metabolism and hepatic uptake, dramatically increasing statin exposure and skeletal muscle toxicity.",
+      "effect": "Rhabdomyolysis — muscle breakdown, myoglobinuria, acute renal failure",
+      "recommendation": "If combination needed, use fenofibrate (not gemfibrozil) with a statin metabolized independently of CYP3A4 (e.g., rosuvastatin, pravastatin)."
+    },
+    {
+      "class1": "opioids",
+      "class2": "ssris",
+      "severity": "moderate",
+      "severityScore": 5,
+      "mechanism": "Certain opioids (tramadol, meperidine, fentanyl) have serotonergic activity. Combined with SSRIs, serotonin levels may reach dangerous thresholds.",
+      "effect": "Risk of serotonin syndrome, especially with tramadol and meperidine",
+      "recommendation": "Prefer opioids without serotonergic activity (morphine, oxycodone). Monitor for serotonin syndrome signs. Avoid tramadol + SSRI combination."
+    }
+  ]
+}
