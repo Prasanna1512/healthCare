@@ -1,0 +1,136 @@
+{
+  "conflicts": [
+    {
+      "drug": "metoprolol",
+      "drugClass": "beta_blockers",
+      "condition": "asthma",
+      "conditionAliases": ["reactive airway disease", "bronchial asthma"],
+      "severity": "high",
+      "severityScore": 8,
+      "mechanism": "Beta-2 receptor blockade causes bronchial smooth muscle constriction, counteracting bronchodilator therapy and potentially triggering severe bronchospasm.",
+      "effect": "Acute bronchospasm, exacerbation of asthma, potential status asthmaticus",
+      "recommendation": "AVOID non-selective beta-blockers. If beta-blocker required, use cardioselective agent (bisoprolol) at lowest dose with close pulmonary monitoring."
+    },
+    {
+      "drug": "propranolol",
+      "drugClass": "beta_blockers",
+      "condition": "asthma",
+      "conditionAliases": ["reactive airway disease", "bronchial asthma"],
+      "severity": "critical",
+      "severityScore": 9,
+      "mechanism": "Propranolol is non-selective, blocking both beta-1 and beta-2 receptors. Beta-2 blockade in bronchial smooth muscle causes severe bronchoconstriction.",
+      "effect": "Severe bronchospasm, respiratory failure, potential death",
+      "recommendation": "ABSOLUTELY CONTRAINDICATED. Use cardioselective beta-blocker or alternative antihypertensive class entirely."
+    },
+    {
+      "drug": "ibuprofen",
+      "drugClass": "nsaids",
+      "condition": "chronic_kidney_disease",
+      "conditionAliases": ["CKD", "renal insufficiency", "kidney disease", "renal failure"],
+      "severity": "high",
+      "severityScore": 8,
+      "mechanism": "NSAIDs inhibit renal prostaglandin synthesis, reducing afferent arteriolar dilation. In CKD, this further compromises already-reduced glomerular filtration.",
+      "effect": "Acute-on-chronic kidney injury, accelerated CKD progression, fluid retention, hyperkalemia",
+      "recommendation": "AVOID NSAIDs in CKD stage 3+. Use acetaminophen for pain. If NSAID unavoidable, use lowest dose for shortest duration with renal monitoring every 48h."
+    },
+    {
+      "drug": "naproxen",
+      "drugClass": "nsaids",
+      "condition": "chronic_kidney_disease",
+      "conditionAliases": ["CKD", "renal insufficiency", "kidney disease", "renal failure"],
+      "severity": "high",
+      "severityScore": 8,
+      "mechanism": "Like all NSAIDs, naproxen inhibits prostaglandin-mediated renal hemodynamics. Long half-life increases duration of renal insult.",
+      "effect": "Worsening renal function, fluid retention, hyperkalemia, potential need for dialysis",
+      "recommendation": "AVOID in CKD. Naproxen's long half-life makes it particularly risky. Use acetaminophen or topical analgesics instead."
+    },
+    {
+      "drug": "metformin",
+      "drugClass": null,
+      "condition": "severe_renal_impairment",
+      "conditionAliases": ["CKD stage 4", "CKD stage 5", "eGFR < 30", "advanced kidney disease"],
+      "severity": "high",
+      "severityScore": 8,
+      "mechanism": "Metformin is renally excreted. Severe renal impairment causes metformin accumulation, shifting cellular metabolism toward anaerobic glycolysis and lactate production.",
+      "effect": "Metformin-associated lactic acidosis (MALA) — mortality rate 30-50%",
+      "recommendation": "CONTRAINDICATED if eGFR < 30 mL/min. Reduce dose if eGFR 30-45. Monitor renal function every 3 months. Switch to insulin or alternative agent."
+    },
+    {
+      "drug": "metformin",
+      "drugClass": null,
+      "condition": "liver_cirrhosis",
+      "conditionAliases": ["hepatic failure", "liver failure", "cirrhosis", "severe hepatic impairment"],
+      "severity": "high",
+      "severityScore": 7,
+      "mechanism": "Impaired hepatic lactate clearance combined with metformin's inhibition of gluconeogenesis dramatically increases lactic acidosis risk.",
+      "effect": "Lactic acidosis with high mortality rate",
+      "recommendation": "AVOID in decompensated cirrhosis or significant hepatic impairment. Use insulin for glycemic control."
+    },
+    {
+      "drug": "lisinopril",
+      "drugClass": "ace_inhibitors",
+      "condition": "bilateral_renal_artery_stenosis",
+      "conditionAliases": ["renal artery stenosis", "renovascular disease"],
+      "severity": "critical",
+      "severityScore": 10,
+      "mechanism": "In bilateral RAS, glomerular filtration depends on angiotensin II-mediated efferent arteriolar constriction. ACE inhibitors remove this compensatory mechanism, causing acute renal failure.",
+      "effect": "Acute anuric renal failure, potentially requiring emergent dialysis",
+      "recommendation": "ABSOLUTELY CONTRAINDICATED. Use alternative antihypertensive (calcium channel blocker preferred). Screen for RAS before starting ACE inhibitor in high-risk patients."
+    },
+    {
+      "drug": "pioglitazone",
+      "drugClass": "thiazolidinediones",
+      "condition": "heart_failure",
+      "conditionAliases": ["CHF", "congestive heart failure", "HF", "NYHA class III", "NYHA class IV"],
+      "severity": "high",
+      "severityScore": 8,
+      "mechanism": "Thiazolidinediones activate PPARγ in renal collecting ducts, increasing sodium and water reabsorption. This expands plasma volume and increases cardiac preload.",
+      "effect": "Worsening heart failure, pulmonary edema, increased hospitalization and mortality",
+      "recommendation": "CONTRAINDICATED in NYHA class III/IV heart failure. Discontinue if any signs of fluid retention develop. Use alternative diabetic agents."
+    },
+    {
+      "drug": "warfarin",
+      "drugClass": "anticoagulants",
+      "condition": "active_bleeding",
+      "conditionAliases": ["GI bleed", "hemorrhage", "intracranial hemorrhage", "active hemorrhage"],
+      "severity": "critical",
+      "severityScore": 10,
+      "mechanism": "Anticoagulants inhibit the coagulation cascade. In the presence of active bleeding, they prevent hemostasis and can convert minor bleeding into life-threatening hemorrhage.",
+      "effect": "Uncontrolled hemorrhage, hemorrhagic shock, death",
+      "recommendation": "IMMEDIATELY DISCONTINUE all anticoagulants during active bleeding. Reverse with vitamin K and/or FFP/PCC. Restart only after bleeding source controlled and risk-benefit reassessed."
+    },
+    {
+      "drug": "ibuprofen",
+      "drugClass": "nsaids",
+      "condition": "peptic_ulcer",
+      "conditionAliases": ["gastric ulcer", "duodenal ulcer", "GI ulcer", "peptic ulcer disease"],
+      "severity": "high",
+      "severityScore": 7,
+      "mechanism": "NSAIDs inhibit COX-1, reducing protective gastric prostaglandin production. This compromises mucosal barrier integrity and delays ulcer healing.",
+      "effect": "GI hemorrhage, ulcer perforation, potential need for emergent surgery",
+      "recommendation": "AVOID NSAIDs with active or recent peptic ulcer. Use acetaminophen for pain. If NSAID essential, co-prescribe high-dose PPI and monitor for GI symptoms."
+    },
+    {
+      "drug": "spironolactone",
+      "drugClass": "potassium_sparing_diuretics",
+      "condition": "hyperkalemia",
+      "conditionAliases": ["elevated potassium", "high potassium", "K+ > 5.5"],
+      "severity": "critical",
+      "severityScore": 9,
+      "mechanism": "Potassium-sparing diuretics block aldosterone-mediated potassium excretion in the collecting duct, further elevating already-dangerous potassium levels.",
+      "effect": "Severe hyperkalemia — fatal cardiac arrhythmias (peaked T-waves, widened QRS, ventricular fibrillation)",
+      "recommendation": "CONTRAINDICATED. Discontinue immediately. Treat hyperkalemia with calcium gluconate, insulin/glucose, kayexalate. Monitor ECG continuously."
+    },
+    {
+      "drug": "sildenafil",
+      "drugClass": "pde5_inhibitors",
+      "condition": "severe_hypotension",
+      "conditionAliases": ["hypotension", "low blood pressure", "shock"],
+      "severity": "critical",
+      "severityScore": 9,
+      "mechanism": "PDE5 inhibitors cause systemic vasodilation via cGMP accumulation. In patients with baseline hypotension, further vasodilation can be catastrophic.",
+      "effect": "Cardiovascular collapse, syncope, myocardial infarction, death",
+      "recommendation": "CONTRAINDICATED in hypotension (SBP < 90 mmHg). Ensure hemodynamic stability before prescribing."
+    }
+  ]
+}
