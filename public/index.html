@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedChain AI — Clinical Conflict Resolver</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .risk-gauge { background: conic-gradient(from 220deg, #10b981 0%, #f59e0b 35%, #ef4444 65%, #7c3aed 100%); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+    @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    .pulse-dot { animation: pulse-dot 1.5s ease-in-out infinite; }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: #1e293b; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8' }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useCallback } = React;
+
+    const API = '/api';
+
+    // ─── Severity Badge ───
+    function SeverityBadge({ severity }) {
+      const colors = {
+        critical: 'bg-purple-600 text-white',
+        high: 'bg-red-500 text-white',
+        moderate: 'bg-amber-500 text-slate-900',
+        low: 'bg-green-500 text-slate-900',
+        info: 'bg-blue-400 text-slate-900'
+      };
+      return (
+        <span className={`px-2 py-0.5 rounded text-xs font-semibold uppercase ${colors[severity] || 'bg-slate-600'}`}>
+          {severity}
+        </span>
+      );
+    }
+
+    // ─── Risk Meter ───
+    function RiskMeter({ score, level }) {
+      const rotation = -90 + (score / 100) * 180;
+      const colors = { low: '#10b981', medium: '#f59e0b', high: '#ef4444', critical: '#7c3aed' };
+      const color = colors[level] || '#64748b';
+
+      return (
+        <div className="flex flex-col items-center">
+          <div className="relative w-48 h-24 overflow-hidden">
+            <div className="absolute w-48 h-48 rounded-full risk-gauge opacity-30" />
+            <div className="absolute w-40 h-40 rounded-full bg-slate-900 top-4 left-4" />
+            <div
+              className="absolute bottom-0 left-1/2 w-1 h-20 origin-bottom rounded"
+              style={{ backgroundColor: color, transform: `translateX(-50%) rotate(${rotation}deg)`, transition: 'transform 1s ease-out' }}
+            />
+            <div className="absolute bottom-0 left-1/2 w-4 h-4 -translate-x-1/2 translate-y-1/2 rounded-full bg-slate-300" />
+          </div>
+          <div className="text-3xl font-bold mt-2" style={{ color }}>{score}</div>
+          <div className="text-sm uppercase tracking-wider font-semibold" style={{ color }}>{level}</div>
+        </div>
+      );
+    }
+
+    // ─── Pipeline Step ───
+    function PipelineStep({ label, status, index }) {
+      const icons = { pending: '○', running: '⟳', done: '✓', error: '✗' };
+      const colors = {
+        pending: 'text-slate-500 border-slate-700',
+        running: 'text-blue-400 border-blue-500 bg-blue-950',
+        done: 'text-green-400 border-green-600 bg-green-950',
+        error: 'text-red-400 border-red-500 bg-red-950'
+      };
+
+      return (
+        <div className={`flex items-center gap-3 px-4 py-2 rounded-lg border ${colors[status]} transition-all duration-300`}>
+          <span className={`text-lg ${status === 'running' ? 'pulse-dot' : ''}`}>{icons[status]}</span>
+          <div>
+            <div className="text-xs text-slate-400">Step {index + 1}</div>
+            <div className="text-sm font-medium">{label}</div>
+          </div>
+        </div>
+      );
+    }
+
+    // ─── Debate Panel ───
+    function DebatePanel({ debates }) {
+      const [expanded, setExpanded] = useState(0);
+      if (!debates || debates.length === 0) return <div className="text-slate-400 text-sm p-4">No debates — no conflicts detected.</div>;
+
+      return (
+        <div className="space-y-3">
+          {debates.map((debate, di) => (
+            <div key={di} className="border border-slate-700 rounded-lg overflow-hidden">
+              <button
+                onClick={() => setExpanded(expanded === di ? -1 : di)}
+                className="w-full flex items-center justify-between px-4 py-3 bg-slate-800 hover:bg-slate-750 transition"
+              >
+                <div className="flex items-center gap-2">
+                  <SeverityBadge severity={debate.severity} />
+                  <span className="text-sm font-medium">{debate.topic}</span>
+                </div>
+                <span className="text-slate-400 text-xs">
+                  {debate.outcome?.forCurrent || 0} for / {debate.outcome?.againstCurrent || 0} against
+                </span>
+              </button>
+
+              {expanded === di && (
+                <div className="p-4 space-y-4 bg-slate-900/50 animate-fade-in">
+                  {debate.rounds?.map((round, ri) => (
+                    <div key={ri}>
+                      <div className="text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wider">Round {round.round}: {round.title}</div>
+                      <div className="space-y-3">
+                        {round.speakers?.map((speaker, si) => (
+                          <div key={si} className={`flex gap-3 p-3 rounded-lg ${
+                            speaker.position === 'against_current' ? 'bg-red-950/30 border border-red-900/50' :
+                            speaker.position === 'for_current' ? 'bg-green-950/30 border border-green-900/50' :
+                            'bg-blue-950/30 border border-blue-900/50'
+                          }`}>
+                            <div className="text-2xl flex-shrink-0">{speaker.icon}</div>
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center gap-2 mb-1">
+                                <span className="text-sm font-semibold">{speaker.role}</span>
+                                <span className={`text-xs px-1.5 py-0.5 rounded ${
+                                  speaker.position === 'against_current' ? 'bg-red-800 text-red-200' :
+                                  speaker.position === 'for_current' ? 'bg-green-800 text-green-200' :
+                                  'bg-blue-800 text-blue-200'
+                                }`}>
+                                  {speaker.position === 'against_current' ? 'CHANGE' : speaker.position === 'for_current' ? 'CONTINUE' : 'NEUTRAL'}
+                                </span>
+                                <span className="text-xs text-slate-400">{Math.round(speaker.confidence * 100)}% confidence</span>
+                              </div>
+                              <p className="text-sm text-slate-300 leading-relaxed">{speaker.argument}</p>
+                              {speaker.recommendation && (
+                                <p className="text-xs text-slate-400 mt-1 italic">→ {speaker.recommendation}</p>
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    // ─── Conflict Card ───
+    function ConflictCard({ conflict }) {
+      const [open, setOpen] = useState(false);
+      const typeIcons = { 'drug-drug': '💊↔💊', 'drug-condition': '💊↔🩺', 'dosage-anomaly': '⚖️', 'duplicate-therapy': '🔁' };
+
+      return (
+        <div className="border border-slate-700 rounded-lg overflow-hidden">
+          <button onClick={() => setOpen(!open)} className="w-full flex items-start gap-3 p-3 hover:bg-slate-800/50 transition text-left">
+            <span className="text-xl flex-shrink-0">{typeIcons[conflict.type] || '⚠️'}</span>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2 mb-0.5">
+                <SeverityBadge severity={conflict.severity} />
+                <span className="text-xs text-slate-400 uppercase">{conflict.type}</span>
+              </div>
+              <div className="text-sm font-medium">{conflict.description}</div>
+            </div>
+            <span className="text-slate-400 flex-shrink-0">{open ? '▲' : '▼'}</span>
+          </button>
+          {open && (
+            <div className="px-3 pb-3 space-y-2 animate-fade-in">
+              {conflict.mechanism && <div className="text-xs"><span className="text-slate-400 font-semibold">Mechanism: </span><span className="text-slate-300">{conflict.mechanism}</span></div>}
+              {conflict.effect && <div className="text-xs"><span className="text-slate-400 font-semibold">Effect: </span><span className="text-red-300">{conflict.effect}</span></div>}
+              {conflict.recommendation && <div className="text-xs p-2 bg-blue-950/40 rounded border border-blue-900/50"><span className="text-blue-300 font-semibold">Recommendation: </span><span className="text-blue-200">{conflict.recommendation}</span></div>}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    // ─── What-If Panel ───
+    function WhatIfPanel({ patient, onResult }) {
+      const [action, setAction] = useState('remove');
+      const [medName, setMedName] = useState('');
+      const [loading, setLoading] = useState(false);
+
+      const meds = patient?.medications?.map(m => m.name) || [];
+
+      async function runSimulation() {
+        if (!medName) return;
+        setLoading(true);
+        try {
+          const res = await fetch(`${API}/simulate-what-if`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              patientRecord: patient,
+              modification: { action, medication: { name: medName } }
+            })
+          });
+          const data = await res.json();
+          onResult(data.data || data);
+        } catch (err) {
+          onResult({ error: err.message });
+        }
+        setLoading(false);
+      }
+
+      return (
+        <div className="space-y-3">
+          <div className="flex gap-2 items-end">
+            <div className="flex-1">
+              <label className="block text-xs text-slate-400 mb-1">Action</label>
+              <select value={action} onChange={e => setAction(e.target.value)}
+                className="w-full bg-slate-800 border border-slate-600 rounded px-3 py-2 text-sm">
+                <option value="remove">Remove medication</option>
+                <option value="add">Add medication</option>
+                <option value="modify">Modify dose</option>
+              </select>
+            </div>
+            <div className="flex-1">
+              <label className="block text-xs text-slate-400 mb-1">Medication</label>
+              {action === 'remove' ? (
+                <select value={medName} onChange={e => setMedName(e.target.value)}
+                  className="w-full bg-slate-800 border border-slate-600 rounded px-3 py-2 text-sm">
+                  <option value="">Select...</option>
+                  {meds.map(m => <option key={m} value={m}>{m}</option>)}
+                </select>
+              ) : (
+                <input value={medName} onChange={e => setMedName(e.target.value)}
+                  placeholder="Drug name..." className="w-full bg-slate-800 border border-slate-600 rounded px-3 py-2 text-sm" />
+              )}
+            </div>
+            <button onClick={runSimulation} disabled={loading || !medName}
+              className="px-4 py-2 bg-brand-600 hover:bg-brand-700 disabled:bg-slate-700 rounded text-sm font-medium transition">
+              {loading ? '⟳' : 'Simulate'}
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    // ─── What-If Result ───
+    function WhatIfResult({ result }) {
+      if (!result || result.error) return null;
+      const { before, after, delta } = result;
+      const improved = delta.riskScoreChange < 0;
+
+      return (
+        <div className={`mt-3 p-4 rounded-lg border ${improved ? 'border-green-800 bg-green-950/30' : 'border-red-800 bg-red-950/30'} animate-fade-in`}>
+          <div className="flex justify-between items-center mb-3">
+            <div className="text-sm font-semibold">{improved ? '✅ Risk Decreased' : '⚠️ Risk Changed'}</div>
+            <div className={`text-lg font-bold ${improved ? 'text-green-400' : 'text-red-400'}`}>
+              {delta.riskScoreChange > 0 ? '+' : ''}{delta.riskScoreChange}
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-4 text-sm">
+            <div>
+              <div className="text-slate-400 text-xs">Before</div>
+              <div className="font-semibold">{before.riskScore}/100 ({before.riskLevel})</div>
+              <div className="text-xs text-slate-400">{before.conflictCount} conflicts</div>
+            </div>
+            <div>
+              <div className="text-slate-400 text-xs">After</div>
+              <div className="font-semibold">{after.riskScore}/100 ({after.riskLevel})</div>
+              <div className="text-xs text-slate-400">{after.conflictCount} conflicts</div>
+            </div>
+          </div>
+          {delta.resolvedConflicts?.length > 0 && (
+            <div className="mt-2">
+              <div className="text-xs text-green-400 font-semibold">Resolved:</div>
+              {delta.resolvedConflicts.map((c, i) => <div key={i} className="text-xs text-green-300">✓ {c}</div>)}
+            </div>
+          )}
+          {delta.newConflicts?.length > 0 && (
+            <div className="mt-2">
+              <div className="text-xs text-red-400 font-semibold">New conflicts:</div>
+              {delta.newConflicts.map((c, i) => <div key={i} className="text-xs text-red-300">✗ {c}</div>)}
+            </div>
+          )}
+          <div className="mt-2 text-xs text-slate-400 italic">{delta.summary}</div>
+        </div>
+      );
+    }
+
+    // ─── Main App ───
+    function App() {
+      const [patients, setPatients] = useState([]);
+      const [selectedPatient, setSelectedPatient] = useState(null);
+      const [result, setResult] = useState(null);
+      const [loading, setLoading] = useState(false);
+      const [pipelineSteps, setPipelineSteps] = useState([]);
+      const [whatIfResult, setWhatIfResult] = useState(null);
+      const [activeTab, setActiveTab] = useState('overview');
+
+      useEffect(() => {
+        fetch(`${API}/sample-patients`)
+          .then(r => r.json())
+          .then(d => setPatients(d.data || []))
+          .catch(() => {});
+      }, []);
+
+      async function loadPatient(id) {
+        const res = await fetch(`${API}/sample-patients/${id}`);
+        const data = await res.json();
+        setSelectedPatient(data.data);
+        setResult(null);
+        setWhatIfResult(null);
+        setActiveTab('overview');
+      }
+
+      async function runPipeline() {
+        if (!selectedPatient) return;
+        setLoading(true);
+        setResult(null);
+        setWhatIfResult(null);
+
+        const steps = ['Record Aggregation', 'Conflict Detection', 'Clinical Reasoning', 'Agent Debate', 'Final Decision'];
+        setPipelineSteps(steps.map((s, i) => ({ label: s, status: 'pending' })));
+
+        // Simulate step progression
+        for (let i = 0; i < steps.length; i++) {
+          setPipelineSteps(prev => prev.map((s, j) => ({
+            ...s,
+            status: j < i ? 'done' : j === i ? 'running' : 'pending'
+          })));
+          if (i < steps.length - 1) {
+            await new Promise(r => setTimeout(r, 300));
+          }
+        }
+
+        try {
+          const res = await fetch(`${API}/full-pipeline`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ patientRecord: selectedPatient })
+          });
+          const data = await res.json();
+          setResult(data.data?.pipeline || data.data || null);
+          setPipelineSteps(prev => prev.map(s => ({ ...s, status: 'done' })));
+          setActiveTab('conflicts');
+        } catch (err) {
+          setPipelineSteps(prev => prev.map((s, i) => ({
+            ...s,
+            status: s.status === 'running' ? 'error' : s.status
+          })));
+        }
+        setLoading(false);
+      }
+
+      const decision = result?.decision;
+      const conflicts = result?.conflicts?.conflicts || [];
+      const debates = result?.debate?.debates || [];
+
+      return (
+        <div className="min-h-screen">
+          {/* Header */}
+          <header className="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
+            <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center text-lg">🏥</div>
+                <div>
+                  <h1 className="text-lg font-bold tracking-tight">MEDCHAIN AI</h1>
+                  <p className="text-xs text-slate-400">Multi-Agent Clinical Conflict Resolver</p>
+                </div>
+              </div>
+              <div className="text-xs text-amber-400 bg-amber-950/50 border border-amber-800/50 px-3 py-1 rounded">
+                ⚠️ SYNTHETIC DATA — NOT MEDICAL ADVICE
+              </div>
+            </div>
+          </header>
+
+          <div className="max-w-7xl mx-auto px-4 py-6">
+            <div className="grid grid-cols-12 gap-6">
+
+              {/* Left Sidebar — Patient Selection */}
+              <div className="col-span-3 space-y-4">
+                <div className="bg-slate-900 rounded-xl border border-slate-800 p-4">
+                  <h2 className="text-sm font-semibold text-slate-300 mb-3">📋 Patients</h2>
+                  <div className="space-y-2">
+                    {patients.map(p => (
+                      <button key={p.id} onClick={() => loadPatient(p.id)}
+                        className={`w-full text-left p-3 rounded-lg border transition text-sm ${
+                          selectedPatient?.id === p.id
+                            ? 'border-brand-500 bg-brand-950/50'
+                            : 'border-slate-700 hover:border-slate-600 bg-slate-800/50'
+                        }`}>
+                        <div className="font-medium">{p.name}</div>
+                        <div className="text-xs text-slate-400 mt-0.5">
+                          Age {p.age} • {p.conditions} conditions • {p.medications} meds
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Pipeline Status */}
+                {pipelineSteps.length > 0 && (
+                  <div className="bg-slate-900 rounded-xl border border-slate-800 p-4">
+                    <h2 className="text-sm font-semibold text-slate-300 mb-3">⚙️ Pipeline</h2>
+                    <div className="space-y-2">
+                      {pipelineSteps.map((step, i) => (
+                        <PipelineStep key={i} {...step} index={i} />
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Main Content */}
+              <div className="col-span-9 space-y-4">
+                {/* Patient Info + Run */}
+                {selectedPatient && (
+                  <div className="bg-slate-900 rounded-xl border border-slate-800 p-4">
+                    <div className="flex justify-between items-start">
+                      <div>
+                        <h2 className="text-xl font-bold">{selectedPatient.demographics?.name}</h2>
+                        <div className="text-sm text-slate-400 mt-1">
+                          {selectedPatient.demographics?.age}yo {selectedPatient.demographics?.sex} •
+                          {selectedPatient.conditions?.length || 0} conditions •
+                          {selectedPatient.medications?.length || 0} medications •
+                          ID: {selectedPatient.id}
+                        </div>
+                        <div className="flex flex-wrap gap-1.5 mt-2">
+                          {selectedPatient.conditions?.map((c, i) => (
+                            <span key={i} className="px-2 py-0.5 bg-slate-800 border border-slate-700 rounded text-xs">{c.name?.replace(/_/g, ' ')}</span>
+                          ))}
+                        </div>
+                        <div className="flex flex-wrap gap-1.5 mt-1.5">
+                          {selectedPatient.medications?.map((m, i) => (
+                            <span key={i} className="px-2 py-0.5 bg-blue-950 border border-blue-800 rounded text-xs text-blue-300">
+                              💊 {m.name} {m.dailyDose ? `${m.dailyDose}${m.unit || ''}` : ''}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                      <button onClick={runPipeline} disabled={loading}
+                        className="px-6 py-2.5 bg-brand-600 hover:bg-brand-700 disabled:bg-slate-700 rounded-lg font-semibold text-sm transition flex items-center gap-2">
+                        {loading ? <span className="pulse-dot">⟳</span> : '▶'} Analyze
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {!selectedPatient && (
+                  <div className="bg-slate-900 rounded-xl border border-slate-800 p-12 text-center">
+                    <div className="text-4xl mb-4">🏥</div>
+                    <h2 className="text-xl font-bold mb-2">Select a Patient to Begin</h2>
+                    <p className="text-slate-400 text-sm">Choose a synthetic patient from the sidebar to run the clinical analysis pipeline.</p>
+                  </div>
+                )}
+
+                {/* Results Tabs */}
+                {result && (
+                  <>
+                    <div className="flex gap-1 bg-slate-900 rounded-xl border border-slate-800 p-1">
+                      {[
+                        { id: 'conflicts', label: `Conflicts (${conflicts.length})`, icon: '⚠️' },
+                        { id: 'debate', label: `Debate (${debates.length})`, icon: '💬' },
+                        { id: 'decision', label: 'Decision', icon: '⚖️' },
+                        { id: 'whatif', label: 'What-If', icon: '🔮' }
+                      ].map(tab => (
+                        <button key={tab.id} onClick={() => setActiveTab(tab.id)}
+                          className={`flex-1 py-2 px-3 rounded-lg text-sm font-medium transition ${
+                            activeTab === tab.id ? 'bg-brand-600 text-white' : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                          }`}>
+                          {tab.icon} {tab.label}
+                        </button>
+                      ))}
+                    </div>
+
+                    {/* Conflicts Tab */}
+                    {activeTab === 'conflicts' && (
+                      <div className="bg-slate-900 rounded-xl border border-slate-800 p-4 animate-fade-in">
+                        <div className="flex justify-between items-center mb-4">
+                          <h3 className="font-semibold">Detected Conflicts</h3>
+                          <div className="flex gap-2 text-xs">
+                            {result.conflicts?.summary && Object.entries(result.conflicts.summary)
+                              .filter(([k]) => k !== 'total')
+                              .filter(([,v]) => v > 0)
+                              .map(([k, v]) => (
+                                <span key={k} className="flex items-center gap-1">
+                                  <SeverityBadge severity={k} /> <span className="text-slate-400">×{v}</span>
+                                </span>
+                              ))
+                            }
+                          </div>
+                        </div>
+                        {conflicts.length === 0 ? (
+                          <div className="text-center py-8 text-slate-400">
+                            <div className="text-3xl mb-2">✅</div>
+                            No conflicts detected
+                          </div>
+                        ) : (
+                          <div className="space-y-2 max-h-96 overflow-y-auto scrollbar-thin">
+                            {conflicts.map((c, i) => <ConflictCard key={i} conflict={c} />)}
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Debate Tab */}
+                    {activeTab === 'debate' && (
+                      <div className="bg-slate-900 rounded-xl border border-slate-800 p-4 animate-fade-in">
+                        <div className="flex justify-between items-center mb-4">
+                          <h3 className="font-semibold">Multi-Agent Clinical Debate</h3>
+                          {result.debate?.voteSummary && (
+                            <div className="text-xs text-slate-400">
+                              Votes: {result.debate.voteSummary.againstCurrent} change / {result.debate.voteSummary.forCurrent} continue
+                            </div>
+                          )}
+                        </div>
+                        <div className="max-h-[32rem] overflow-y-auto scrollbar-thin">
+                          <DebatePanel debates={debates} />
+                        </div>
+                        {result.debate?.consensus && (
+                          <div className="mt-4 p-3 bg-slate-800 rounded-lg border border-slate-700">
+                            <div className="text-xs font-semibold text-slate-400 mb-1">CONSENSUS</div>
+                            <div className="text-sm">{result.debate.consensus}</div>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Decision Tab */}
+                    {activeTab === 'decision' && decision && (
+                      <div className="space-y-4 animate-fade-in">
+                        <div className="grid grid-cols-3 gap-4">
+                          <div className="bg-slate-900 rounded-xl border border-slate-800 p-4 flex flex-col items-center">
+                            <RiskMeter score={decision.riskScore} level={decision.riskLevel} />
+                          </div>
+                          <div className="col-span-2 bg-slate-900 rounded-xl border border-slate-800 p-4">
+                            <div className="flex items-center gap-2 mb-2">
+                              <span className={`w-2 h-2 rounded-full ${
+                                decision.urgency === 'immediate' ? 'bg-red-500' : decision.urgency === 'urgent' ? 'bg-amber-500' : 'bg-green-500'
+                              }`} />
+                              <span className="text-xs uppercase tracking-wider text-slate-400">{decision.urgency}</span>
+                              <span className="text-xs text-slate-500 ml-auto">Confidence: {Math.round(decision.confidence * 100)}%</span>
+                            </div>
+                            <p className="text-sm leading-relaxed">{decision.recommendation}</p>
+                          </div>
+                        </div>
+
+                        {decision.actionItems?.length > 0 && (
+                          <div className="bg-slate-900 rounded-xl border border-slate-800 p-4">
+                            <h4 className="text-sm font-semibold mb-3">📋 Action Items</h4>
+                            <div className="space-y-2">
+                              {decision.actionItems.map((item, i) => (
+                                <div key={i} className="flex items-start gap-3 p-2 bg-slate-800/50 rounded-lg">
+                                  <span className={`text-xs px-1.5 py-0.5 rounded font-bold ${
+                                    item.priority === 1 ? 'bg-red-800 text-red-200' : 'bg-amber-800 text-amber-200'
+                                  }`}>P{item.priority}</span>
+                                  <div className="flex-1">
+                                    <div className="text-sm">{item.action}</div>
+                                    <div className="text-xs text-slate-400">{item.reason} • {item.urgency}</div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        {decision.explanation && (
+                          <div className="bg-slate-900 rounded-xl border border-slate-800 p-4">
+                            <h4 className="text-sm font-semibold mb-3">📝 Detailed Explanation</h4>
+                            <div className="text-sm text-slate-300 leading-relaxed whitespace-pre-line">{decision.explanation}</div>
+                          </div>
+                        )}
+
+                        {decision.auditTrail && (
+                          <div className="bg-slate-900 rounded-xl border border-slate-800 p-4">
+                            <h4 className="text-sm font-semibold mb-3">🔍 Audit Trail</h4>
+                            <div className="space-y-1">
+                              {decision.auditTrail.map((entry, i) => (
+                                <div key={i} className="flex items-center gap-3 text-xs py-1">
+                                  <span className="text-slate-500 font-mono w-32">{entry.agent?.replace('Agent', '')}</span>
+                                  <span className="text-slate-400 flex-1">{entry.summary}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        <div className="text-xs text-center text-amber-600 py-2">{decision.disclaimer}</div>
+                      </div>
+                    )}
+
+                    {/* What-If Tab */}
+                    {activeTab === 'whatif' && (
+                      <div className="bg-slate-900 rounded-xl border border-slate-800 p-4 animate-fade-in">
+                        <h3 className="font-semibold mb-3">🔮 What-If Simulator</h3>
+                        <p className="text-xs text-slate-400 mb-4">
+                          Modify the patient's medications and see how it affects the risk score and conflicts.
+                        </p>
+                        <WhatIfPanel patient={selectedPatient} onResult={setWhatIfResult} />
+                        <WhatIfResult result={whatIfResult} />
+                      </div>
+                    )}
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
