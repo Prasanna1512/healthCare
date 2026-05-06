@@ -16,9 +16,9 @@
         extend: {
           fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
           colors: {
-            brand: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e40af',900:'#1e3a8a',950:'#0c1a3d' },
-            navy: { 950:'#050816',900:'#0a0e1a',850:'#0d1225',800:'#111827',750:'#151d2e',700:'#1e293b',600:'#334155',500:'#475569' },
-            safe: '#10b981', caution: '#f59e0b', critical: '#ef4444', processing: '#3b82f6', reasoning: '#8b5cf6'
+            brand: { 50:'#f0f5ff',100:'#e0eaff',200:'#c7d7fe',300:'#a4bcfd',400:'#818cf8',500:'#6366f1',600:'#4f46e5',700:'#4338ca',800:'#3730a3',900:'#312e81',950:'#1e1b4b' },
+            surface: { 50:'#fafbfc',100:'#f4f5f7',200:'#edf0f4',300:'#e2e6ec',400:'#d1d5dc',500:'#9ca3af',600:'#6b7280',700:'#4b5563',800:'#374151',900:'#1f2937' },
+            safe: '#059669', caution: '#d97706', critical: '#dc2626', processing: '#4f46e5', reasoning: '#7c3aed'
           }
         }
       }
@@ -55,12 +55,12 @@
     @keyframes debateSlideIn { 0%{opacity:0;transform:translateX(-12px)} 100%{opacity:1;transform:translateX(0)} }
     @keyframes roundReveal { 0%{opacity:0;max-height:0;margin-top:0} 100%{opacity:1;max-height:600px;margin-top:16px} }
 
-    body { font-family:'Inter',system-ui,sans-serif; background:#050816; color:#f1f5f9; overflow-x:hidden; }
-    * { scrollbar-width:thin; scrollbar-color:#334155 transparent; }
+    body { font-family:'Inter',system-ui,sans-serif; background:#f8f9fb; color:#1f2937; overflow-x:hidden; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+    * { scrollbar-width:thin; scrollbar-color:#d1d5dc transparent; }
     ::-webkit-scrollbar{width:6px;height:6px}
     ::-webkit-scrollbar-track{background:transparent}
-    ::-webkit-scrollbar-thumb{background:#334155;border-radius:3px}
-    ::-webkit-scrollbar-thumb:hover{background:#475569}
+    ::-webkit-scrollbar-thumb{background:#d1d5dc;border-radius:99px}
+    ::-webkit-scrollbar-thumb:hover{background:#9ca3af}
 
     .animate-fade-in{animation:fadeIn .4s ease-out both}
     .animate-fade-in-up{animation:fadeInUp .5s ease-out both}
@@ -76,43 +76,43 @@
     .animate-node-activate{animation:nodeActivate 1.5s ease-out infinite}
     .animate-toast-in{animation:toastIn .4s ease-out both}
     .animate-toast-out{animation:toastOut .3s ease-in both}
-    .animate-shimmer{background:linear-gradient(90deg,#1e293b 25%,#334155 50%,#1e293b 75%);background-size:200% 100%;animation:shimmer 1.5s infinite}
+    .animate-shimmer{background:linear-gradient(90deg,#f4f5f7 25%,#edf0f4 50%,#f4f5f7 75%);background-size:200% 100%;animation:shimmer 1.5s infinite}
     .animate-flow-dash{animation:flowDash 1s linear infinite}
     .animate-risk-pulse{animation:riskPulse 2s ease-in-out infinite}
     .animate-step-complete{animation:stepComplete .5s cubic-bezier(.34,1.56,.64,1) both}
     .animate-debate-slide{animation:debateSlideIn .4s ease-out both}
     .animate-round-reveal{animation:roundReveal .5s ease-out both;overflow:hidden}
     .pipeline-track{position:relative;overflow:hidden}
-    .pipeline-track::after{content:'';position:absolute;top:0;height:100%;width:30%;background:linear-gradient(90deg,transparent,rgba(139,92,246,0.15),transparent);animation:pipelineScan 2.5s ease-in-out infinite}
-    .step-ripple{position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(16,185,129,0.5);animation:stepRipple .8s ease-out both}
-    .step-orbit{position:absolute;width:6px;height:6px;border-radius:50%;background:#60a5fa;animation:activeOrbit 2s linear infinite}
+    .pipeline-track::after{content:'';position:absolute;top:0;height:100%;width:30%;background:linear-gradient(90deg,transparent,rgba(99,102,241,0.08),transparent);animation:pipelineScan 2.5s ease-in-out infinite}
+    .step-ripple{position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(5,150,105,0.4);animation:stepRipple .8s ease-out both}
+    .step-orbit{position:absolute;width:5px;height:5px;border-radius:50%;background:#6366f1;animation:activeOrbit 2s linear infinite}
     .pipeline-line-glow{animation:lineGlow 2s ease-in-out infinite}
     .debate-scroll{max-height:72vh;overflow-y:auto;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,black 2%,black 96%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,black 2%,black 96%,transparent 100%)}
     .debate-scroll::-webkit-scrollbar{width:4px}
     .debate-scroll::-webkit-scrollbar-track{background:transparent}
-    .debate-scroll::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#3b82f6,#8b5cf6);border-radius:4px}
-    .debate-scroll::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#60a5fa,#a78bfa)}
+    .debate-scroll::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#6366f1,#7c3aed);border-radius:4px}
+    .debate-scroll::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#818cf8,#a78bfa)}
 
-    .glass{background:rgba(15,23,42,0.6);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.06)}
-    .glass-strong{background:rgba(15,23,42,0.8);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,0.08)}
-    .glass-card{background:linear-gradient(135deg,rgba(15,23,42,0.7) 0%,rgba(30,41,59,0.4) 100%);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.06);transition:all .3s ease}
-    .glass-card:hover{border-color:rgba(255,255,255,0.12);box-shadow:0 8px 32px rgba(0,0,0,0.3)}
+    .glass{background:rgba(255,255,255,0.72);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(0,0,0,0.06)}
+    .glass-strong{background:rgba(255,255,255,0.85);backdrop-filter:blur(40px) saturate(200%);-webkit-backdrop-filter:blur(40px) saturate(200%);border:1px solid rgba(0,0,0,0.06)}
+    .glass-card{background:#ffffff;border:1px solid #e5e7eb;border-radius:16px;transition:all .25s cubic-bezier(.4,0,.2,1);box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+    .glass-card:hover{border-color:#d1d5dc;box-shadow:0 4px 16px rgba(0,0,0,0.06),0 1px 3px rgba(0,0,0,0.04)}
 
-    .gradient-text{background:linear-gradient(135deg,#60a5fa,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .gradient-text{background:linear-gradient(135deg,#4f46e5,#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 
-    .risk-gauge-bg{background:conic-gradient(from 220deg,#10b981 0%,#f59e0b 35%,#ef4444 65%,#7c3aed 100%)}
+    .risk-gauge-bg{background:conic-gradient(from 220deg,#059669 0%,#d97706 35%,#dc2626 65%,#7c3aed 100%)}
 
-    .nav-item{position:relative;transition:all .2s ease}
-    .nav-item::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:0;background:linear-gradient(180deg,#3b82f6,#8b5cf6);border-radius:0 2px 2px 0;transition:height .2s ease}
+    .nav-item{position:relative;transition:all .2s ease;border-radius:10px}
+    .nav-item::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:0;background:linear-gradient(180deg,#4f46e5,#7c3aed);border-radius:0 3px 3px 0;transition:height .2s ease}
     .nav-item.active::before{height:60%}
-    .nav-item.active{background:rgba(59,130,246,0.08);color:#60a5fa}
+    .nav-item.active{background:#f0f0ff;color:#4f46e5}
 
-    .conflict-critical{border-left:3px solid #ef4444;background:linear-gradient(135deg,rgba(239,68,68,0.08) 0%,rgba(15,23,42,0.6) 100%)}
-    .conflict-high{border-left:3px solid #f97316;background:linear-gradient(135deg,rgba(249,115,22,0.08) 0%,rgba(15,23,42,0.6) 100%)}
-    .conflict-moderate{border-left:3px solid #f59e0b;background:linear-gradient(135deg,rgba(245,158,11,0.06) 0%,rgba(15,23,42,0.6) 100%)}
-    .conflict-low{border-left:3px solid #10b981;background:linear-gradient(135deg,rgba(16,185,129,0.06) 0%,rgba(15,23,42,0.6) 100%)}
+    .conflict-critical{border-left:3px solid #dc2626;background:linear-gradient(135deg,rgba(220,38,38,0.04) 0%,rgba(255,255,255,1) 100%)}
+    .conflict-high{border-left:3px solid #ea580c;background:linear-gradient(135deg,rgba(234,88,12,0.04) 0%,rgba(255,255,255,1) 100%)}
+    .conflict-moderate{border-left:3px solid #d97706;background:linear-gradient(135deg,rgba(217,119,6,0.03) 0%,rgba(255,255,255,1) 100%)}
+    .conflict-low{border-left:3px solid #059669;background:linear-gradient(135deg,rgba(5,150,105,0.03) 0%,rgba(255,255,255,1) 100%)}
 
-    .typing-cursor::after{content:'▋';animation:blink .8s infinite;color:#8b5cf6;margin-left:2px}
+    .typing-cursor::after{content:'▋';animation:blink .8s infinite;color:#7c3aed;margin-left:2px}
 
     @media(max-width:1023px){
       .sidebar-desktop{display:none!important}
@@ -208,12 +208,12 @@
     function StatusBadge(props) {
       var status = props.status, size = props.size || 'sm';
       var cfg = {
-        ready:    { bg:'bg-blue-500/20', text:'text-blue-400', dot:'bg-blue-400', label:'Ready' },
-        running:  { bg:'bg-amber-500/20', text:'text-amber-400', dot:'bg-amber-400 pulse-dot', label:'Running' },
-        complete: { bg:'bg-green-500/20', text:'text-green-400', dot:'bg-green-400', label:'Complete' },
-        error:    { bg:'bg-red-500/20', text:'text-red-400', dot:'bg-red-400', label:'Error' },
-        risk:     { bg:'bg-red-500/20', text:'text-red-400', dot:'bg-red-400 pulse-dot', label:'Risk Found' },
-        idle:     { bg:'bg-slate-700/50', text:'text-slate-500', dot:'bg-slate-500', label:'Idle' },
+        ready:    { bg:'bg-indigo-50', text:'text-indigo-600', dot:'bg-indigo-500', label:'Ready' },
+        running:  { bg:'bg-amber-50', text:'text-amber-700', dot:'bg-amber-500 pulse-dot', label:'Running' },
+        complete: { bg:'bg-emerald-50', text:'text-emerald-700', dot:'bg-emerald-500', label:'Complete' },
+        error:    { bg:'bg-red-50', text:'text-red-700', dot:'bg-red-500', label:'Error' },
+        risk:     { bg:'bg-red-50', text:'text-red-700', dot:'bg-red-500 pulse-dot', label:'Risk Found' },
+        idle:     { bg:'bg-gray-100', text:'text-gray-500', dot:'bg-gray-400', label:'Idle' },
       };
       var c = cfg[status] || cfg.idle;
       var sz = size === 'xs' ? 'px-1.5 py-0.5 text-[10px]' : 'px-2 py-0.5 text-xs';
@@ -226,13 +226,13 @@
     function SeverityBadge(props) {
       var severity = props.severity;
       var colors = {
-        critical: 'bg-red-500/20 text-red-400 border-red-500/30',
-        high: 'bg-orange-500/20 text-orange-400 border-orange-500/30',
-        moderate: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
-        low: 'bg-green-500/20 text-green-400 border-green-500/30',
-        info: 'bg-blue-500/20 text-blue-400 border-blue-500/30'
+        critical: 'bg-red-50 text-red-700 border-red-200',
+        high: 'bg-orange-50 text-orange-700 border-orange-200',
+        moderate: 'bg-amber-50 text-amber-700 border-amber-200',
+        low: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        info: 'bg-blue-50 text-blue-700 border-blue-200'
       };
-      return React.createElement('span', {className:'px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ' + (colors[severity] || 'bg-slate-600/30 text-slate-400 border-slate-600/30')},
+      return React.createElement('span', {className:'px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ' + (colors[severity] || 'bg-gray-100 text-gray-500 border-gray-200')},
         severity
       );
     }
@@ -251,7 +251,7 @@
       var displayVal = useAnimatedCounter(typeof value === 'number' ? value : 0);
       return React.createElement('div', {className:'glass-card rounded-xl p-4 animate-fade-in-up', style:{animationDelay:animDelay}},
         React.createElement('div', {className:'flex items-center justify-between mb-2'},
-          React.createElement('span', {className:'text-xs font-medium text-slate-400 uppercase tracking-wider'}, label),
+          React.createElement('span', {className:'text-xs font-medium text-gray-500 uppercase tracking-wider'}, label),
           React.createElement('span', {className:'text-lg'}, icon)
         ),
         React.createElement('div', {className:'flex items-end gap-1'},
@@ -262,12 +262,12 @@
 
     function Toast(props) {
       var toast = props.toast, onDismiss = props.onDismiss;
-      var colors = { info:'border-blue-500/50 bg-blue-950/80', success:'border-green-500/50 bg-green-950/80', warning:'border-amber-500/50 bg-amber-950/80', error:'border-red-500/50 bg-red-950/80' };
+      var colors = { info:'border-indigo-200 bg-indigo-50', success:'border-emerald-200 bg-emerald-50', warning:'border-amber-200 bg-amber-50', error:'border-red-200 bg-red-50' };
       var icons = { info:'ℹ️', success:'✅', warning:'⚠️', error:'❌' };
-      return React.createElement('div', {className:'flex items-center gap-3 px-4 py-3 rounded-lg border backdrop-blur-lg animate-toast-in ' + (colors[toast.type] || colors.info)},
+      return React.createElement('div', {className:'flex items-center gap-3 px-4 py-3 rounded-2xl border shadow-lg shadow-black/5 animate-toast-in ' + (colors[toast.type] || colors.info)},
         React.createElement('span', null, icons[toast.type] || 'ℹ️'),
-        React.createElement('span', {className:'text-sm flex-1'}, toast.message),
-        React.createElement('button', {onClick:onDismiss, className:'text-slate-400 hover:text-white text-sm'}, '✕')
+        React.createElement('span', {className:'text-sm flex-1 text-gray-800'}, toast.message),
+        React.createElement('button', {onClick:onDismiss, className:'text-gray-400 hover:text-gray-700 text-sm'}, '✕')
       );
     }
 
@@ -282,20 +282,20 @@
 
     function SafetyBadges() {
       return React.createElement('div', {className:'flex items-center gap-2 flex-wrap'},
-        React.createElement('span', {className:'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20'},
-          React.createElement('span', {className:'w-1.5 h-1.5 rounded-full bg-amber-400 pulse-dot'}), 'SYNTHETIC DATA ONLY'),
-        React.createElement('span', {className:'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-purple-500/10 text-purple-400 border border-purple-500/20'},
-          React.createElement('span', {className:'w-1.5 h-1.5 rounded-full bg-purple-400'}), 'AI DECISION SUPPORT'),
-        React.createElement('span', {className:'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-green-500/10 text-green-400 border border-green-500/20'},
-          React.createElement('span', {className:'w-1.5 h-1.5 rounded-full bg-green-400'}), 'NO PHI')
+        React.createElement('span', {className:'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200'},
+          React.createElement('span', {className:'w-1.5 h-1.5 rounded-full bg-amber-500 pulse-dot'}), 'SYNTHETIC DATA ONLY'),
+        React.createElement('span', {className:'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200'},
+          React.createElement('span', {className:'w-1.5 h-1.5 rounded-full bg-indigo-500'}), 'AI DECISION SUPPORT'),
+        React.createElement('span', {className:'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200'},
+          React.createElement('span', {className:'w-1.5 h-1.5 rounded-full bg-emerald-500'}), 'NO PHI')
       );
     }
 
     function EmptyState(props) {
-      return React.createElement('div', {className:'text-center py-16 text-slate-400 animate-fade-in-scale'},
+      return React.createElement('div', {className:'text-center py-16 text-gray-400 animate-fade-in-scale'},
         React.createElement('div', {className:'text-4xl mb-3'}, props.icon),
-        React.createElement('div', {className:'font-semibold text-slate-300'}, props.title),
-        React.createElement('div', {className:'text-xs mt-1 text-slate-500'}, props.subtitle)
+        React.createElement('div', {className:'font-semibold text-gray-700'}, props.title),
+        React.createElement('div', {className:'text-xs mt-1 text-gray-400'}, props.subtitle)
       );
     }
 
@@ -311,18 +311,18 @@
       return React.createElement('div', {className:'w-full py-2'},
         React.createElement('div', {className:'flex items-center justify-between relative'},
           // Background track
-          React.createElement('div', {className:'absolute top-5 left-8 right-8 h-[3px] rounded-full bg-slate-700/60 pipeline-track'}),
+          React.createElement('div', {className:'absolute top-5 left-8 right-8 h-[3px] rounded-full bg-gray-200 pipeline-track'}),
           // Filled progress line with glow
           React.createElement('div', {className:'absolute top-5 left-8 h-[3px] rounded-full transition-all duration-700 ease-out pipeline-line-glow',
             style:{width: Math.min(fillPct, 92) + '%',
-              background:'linear-gradient(90deg, #10b981, #3b82f6, #8b5cf6)',
-              boxShadow:'0 0 12px rgba(59,130,246,0.4), 0 0 4px rgba(139,92,246,0.3)'
+              background:'linear-gradient(90deg, #059669, #4f46e5, #7c3aed)',
+              boxShadow:'0 0 8px rgba(79,70,229,0.25)'
             }}),
           // Moving dot on the progress line
           !allDone && fillPct > 0 && React.createElement('div', {
-            className:'absolute top-[17px] w-2 h-2 rounded-full bg-white transition-all duration-700 ease-out z-20',
+            className:'absolute top-[17px] w-2 h-2 rounded-full bg-indigo-600 transition-all duration-700 ease-out z-20',
             style:{left:'calc(2rem + ' + Math.min(fillPct, 92) + '% - 4px)',
-              boxShadow:'0 0 8px #3b82f6, 0 0 16px rgba(59,130,246,0.4)'
+              boxShadow:'0 0 6px #4f46e5, 0 0 12px rgba(79,70,229,0.3)'
             }}),
           steps.map(function(step, i) {
             var status = i < currentStage ? 'done' : i === currentStage ? 'active' : 'pending';
@@ -339,14 +339,14 @@
               ),
               // Main circle
               React.createElement('div', {className:'w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-500 ' +
-                (status === 'done' ? 'bg-green-500/20 border-2 border-green-500 text-green-400 animate-step-complete' :
-                 status === 'active' ? 'bg-blue-500/20 border-2 border-blue-500 text-blue-400' :
-                 'bg-slate-800/80 border-2 border-slate-600 text-slate-500'),
-                style: status === 'done' ? {boxShadow:'0 0 16px rgba(16,185,129,0.3), 0 0 4px rgba(16,185,129,0.2)'} :
-                       status === 'active' ? {boxShadow:'0 0 20px rgba(59,130,246,0.3), 0 0 40px rgba(59,130,246,0.1)'} : {}},
+                (status === 'done' ? 'bg-emerald-50 border-2 border-emerald-500 text-emerald-600 animate-step-complete' :
+                 status === 'active' ? 'bg-indigo-50 border-2 border-indigo-500 text-indigo-600' :
+                 'bg-gray-50 border-2 border-gray-300 text-gray-400'),
+                style: status === 'done' ? {boxShadow:'0 0 12px rgba(5,150,105,0.2)'} :
+                       status === 'active' ? {boxShadow:'0 0 16px rgba(79,70,229,0.2)'} : {}},
                 // Animated check SVG for done steps
                 status === 'done' ? React.createElement('svg', {width:'16', height:'16', viewBox:'0 0 24 24', fill:'none',
-                  stroke:'#4ade80', strokeWidth:'3', strokeLinecap:'round', strokeLinejoin:'round',
+                  stroke:'#059669', strokeWidth:'3', strokeLinecap:'round', strokeLinejoin:'round',
                   style:{strokeDasharray:20, strokeDashoffset:0, animation:'checkDraw .4s ease-out both'}},
                   React.createElement('path', {d:'M5 13l4 4L19 7'})
                 ) : step.icon
@@ -354,22 +354,22 @@
               // Label with elapsed indicator
               React.createElement('div', {className:'flex flex-col items-center mt-1.5'},
                 React.createElement('span', {className:'text-[10px] font-semibold tracking-wide transition-colors duration-300 ' +
-                  (status === 'done' ? 'text-green-400' : status === 'active' ? 'text-blue-400' : 'text-slate-500')},
+                  (status === 'done' ? 'text-emerald-600' : status === 'active' ? 'text-indigo-600' : 'text-gray-400')},
                   step.label
                 ),
                 status === 'active' && React.createElement('div', {className:'flex items-center gap-1 mt-0.5'},
-                  React.createElement('div', {className:'w-1 h-1 rounded-full bg-blue-400 animate-pulse'}),
-                  React.createElement('span', {className:'text-[8px] text-blue-400/70 font-mono'}, 'processing')
+                  React.createElement('div', {className:'w-1 h-1 rounded-full bg-indigo-500 animate-pulse'}),
+                  React.createElement('span', {className:'text-[8px] text-indigo-400 font-mono'}, 'processing')
                 )
               )
             );
           })
         ),
         // Completion banner
-        allDone && React.createElement('div', {className:'mt-4 flex items-center justify-center gap-2 text-xs text-green-400 font-medium animate-fade-in'},
-          React.createElement('div', {className:'w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse'}),
+        allDone && React.createElement('div', {className:'mt-4 flex items-center justify-center gap-2 text-xs text-emerald-600 font-medium animate-fade-in'},
+          React.createElement('div', {className:'w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse'}),
           React.createElement('span', null, 'Pipeline complete — all stages verified'),
-          React.createElement('div', {className:'w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse'})
+          React.createElement('div', {className:'w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse'})
         )
       );
     }
@@ -381,37 +381,37 @@
     function AgentNode(props) {
       var agent=props.agent, status=props.status||'idle', index=props.index, confidence=props.confidence, runtime=props.runtime, summary=props.summary;
       var statusColors = {
-        idle: {border:'#334155', bg:'rgba(51,65,85,0.3)', glow:'transparent'},
-        running: {border:'#3b82f6', bg:'rgba(59,130,246,0.1)', glow:'#3b82f6'},
-        complete: {border:'#10b981', bg:'rgba(16,185,129,0.1)', glow:'#10b981'},
-        error: {border:'#ef4444', bg:'rgba(239,68,68,0.1)', glow:'#ef4444'},
+        idle: {border:'#e5e7eb', bg:'#fafbfc', glow:'transparent'},
+        running: {border:'#6366f1', bg:'#f0f0ff', glow:'#6366f1'},
+        complete: {border:'#059669', bg:'#ecfdf5', glow:'#059669'},
+        error: {border:'#dc2626', bg:'#fef2f2', glow:'#dc2626'},
       };
       var s = statusColors[status] || statusColors.idle;
       var isActive = status === 'running';
 
       return React.createElement('div', {
-        className:'relative p-4 rounded-xl transition-all duration-500 ' + (isActive ? 'animate-border-glow' : ''),
-        style:{background:s.bg, border:'1px solid ' + s.border, boxShadow: status !== 'idle' ? '0 0 20px ' + s.glow + '33' : 'none'}
+        className:'relative p-4 rounded-2xl transition-all duration-500 ' + (isActive ? 'animate-border-glow' : ''),
+        style:{background:s.bg, border:'1px solid ' + s.border, boxShadow: status !== 'idle' ? '0 2px 12px ' + s.glow + '18' : '0 1px 3px rgba(0,0,0,0.04)'}
       },
         isActive && React.createElement('div', {className:'absolute -top-1 -right-1'},
           React.createElement('span', {className:'flex h-3 w-3'},
-            React.createElement('span', {className:'animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75'}),
-            React.createElement('span', {className:'relative inline-flex rounded-full h-3 w-3 bg-blue-500'})
+            React.createElement('span', {className:'animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75'}),
+            React.createElement('span', {className:'relative inline-flex rounded-full h-3 w-3 bg-indigo-500'})
           )
         ),
         React.createElement('div', {className:'flex items-center gap-3 mb-2'},
           React.createElement('span', {className:'text-2xl'}, agent.icon),
           React.createElement('div', {className:'flex-1 min-w-0'},
-            React.createElement('div', {className:'text-sm font-semibold truncate'}, agent.name),
-            React.createElement('div', {className:'text-[10px] text-slate-400'}, agent.desc)
+            React.createElement('div', {className:'text-sm font-semibold truncate text-gray-900'}, agent.name),
+            React.createElement('div', {className:'text-[10px] text-gray-500'}, agent.desc)
           )
         ),
         React.createElement('div', {className:'flex items-center gap-2 mt-2'},
           React.createElement(StatusBadge, {status: status, size:'xs'}),
-          confidence != null && React.createElement('span', {className:'text-[10px] text-slate-400'}, Math.round(confidence * 100) + '% conf'),
-          runtime != null && React.createElement('span', {className:'text-[10px] text-slate-500 font-mono'}, runtime + 'ms')
+          confidence != null && React.createElement('span', {className:'text-[10px] text-gray-500'}, Math.round(confidence * 100) + '% conf'),
+          runtime != null && React.createElement('span', {className:'text-[10px] text-gray-400 font-mono'}, runtime + 'ms')
         ),
-        summary && React.createElement('div', {className:'mt-2 text-[11px] text-slate-400 leading-relaxed border-t border-slate-700/50 pt-2'}, summary)
+        summary && React.createElement('div', {className:'mt-2 text-[11px] text-gray-500 leading-relaxed border-t border-gray-200 pt-2'}, summary)
       );
     }
 
@@ -439,7 +439,7 @@
       return React.createElement('div', {className:'space-y-4'},
         React.createElement('div', {className:'flex items-center justify-between mb-2'},
           React.createElement('h3', {className:'text-lg font-bold gradient-text'}, 'Multi-Agent Orchestration'),
-          React.createElement('span', {className:'text-xs text-slate-500 font-mono'},
+          React.createElement('span', {className:'text-xs text-gray-400 font-mono'},
             Object.values(agentStatuses).filter(function(s){return s==='complete';}).length + '/' + AGENT_DEFS.length + ' agents complete')
         ),
         // Agent grid
@@ -457,18 +457,18 @@
             var arr = [];
             arr.push(React.createElement('div', {key:agent.id,
               className:'w-8 h-8 rounded-full flex items-center justify-center text-xs transition-all duration-500 ' +
-              (st === 'complete' ? 'bg-green-500/20 border border-green-500/50 text-green-400' :
-               st === 'running' ? 'bg-blue-500/20 border border-blue-500/50 text-blue-400 animate-node-activate' :
-               'bg-slate-800 border border-slate-700 text-slate-500')}, agent.icon));
+              (st === 'complete' ? 'bg-emerald-50 border border-emerald-300 text-emerald-600' :
+               st === 'running' ? 'bg-indigo-50 border border-indigo-300 text-indigo-600 animate-node-activate' :
+               'bg-gray-50 border border-gray-200 text-gray-400')}, agent.icon));
             if (i < 4) {
               var nextSt = getStatus(AGENT_DEFS[i + 1].id);
               arr.push(React.createElement('div', {key:'arrow-'+i, className:'flex items-center'},
                 React.createElement('svg', {width:'40', height:'12', viewBox:'0 0 40 12'},
                   React.createElement('line', {x1:'0', y1:'6', x2:'30', y2:'6',
-                    stroke: nextSt !== 'idle' ? '#3b82f6' : '#334155', strokeWidth:'2',
+                    stroke: nextSt !== 'idle' ? '#6366f1' : '#d1d5db', strokeWidth:'2',
                     strokeDasharray: nextSt === 'running' ? '4 4' : 'none',
                     className: nextSt === 'running' ? 'animate-flow-dash' : ''}),
-                  React.createElement('polygon', {points:'30,2 38,6 30,10', fill: nextSt !== 'idle' ? '#3b82f6' : '#334155'})
+                  React.createElement('polygon', {points:'30,2 38,6 30,10', fill: nextSt !== 'idle' ? '#6366f1' : '#d1d5db'})
                 )
               ));
             }
@@ -485,8 +485,8 @@
     function RiskMeter(props) {
       var score = props.score, level = props.level;
       var animatedScore = useAnimatedCounter(score, 1500);
-      var colors = {low:'#10b981', medium:'#f59e0b', high:'#ef4444', critical:'#7c3aed'};
-      var color = colors[level] || '#64748b';
+      var colors = {low:'#059669', medium:'#d97706', high:'#dc2626', critical:'#7c3aed'};
+      var color = colors[level] || '#9ca3af';
       var radius = 80;
       var circumference = Math.PI * radius;
       var offset = circumference - (score / 100) * circumference;
@@ -504,7 +504,7 @@
                 )
               )
             ),
-            React.createElement('path', {d:'M 20 100 A 80 80 0 0 1 180 100', fill:'none', stroke:'#1e293b', strokeWidth:'12', strokeLinecap:'round'}),
+            React.createElement('path', {d:'M 20 100 A 80 80 0 0 1 180 100', fill:'none', stroke:'#e5e7eb', strokeWidth:'12', strokeLinecap:'round'}),
             React.createElement('path', {d:'M 20 100 A 80 80 0 0 1 180 100', fill:'none', stroke:color, strokeWidth:'12', strokeLinecap:'round',
               strokeDasharray:circumference, strokeDashoffset:offset, style:{transition:'stroke-dashoffset 1.5s ease-out, stroke 0.5s ease'}}),
             React.createElement('path', {d:'M 20 100 A 80 80 0 0 1 180 100', fill:'none', stroke:color, strokeWidth:'12', strokeLinecap:'round',
@@ -522,33 +522,33 @@
       if (!decision) return null;
       var rs = decision.riskScore || 0;
       var bars = [
-        {label:'Medication Risk', value:Math.min(100, rs * 0.4 + 8), color:'#ef4444'},
-        {label:'Condition Conflict', value:Math.min(100, rs * 0.3 + 5), color:'#f59e0b'},
-        {label:'Dosage Risk', value:Math.min(100, rs * 0.2 + 3), color:'#f97316'},
-        {label:'Missing Data', value:Math.min(100, 12 + rs * 0.08), color:'#8b5cf6'},
+        {label:'Medication Risk', value:Math.min(100, rs * 0.4 + 8), color:'#dc2626'},
+        {label:'Condition Conflict', value:Math.min(100, rs * 0.3 + 5), color:'#d97706'},
+        {label:'Dosage Risk', value:Math.min(100, rs * 0.2 + 3), color:'#ea580c'},
+        {label:'Missing Data', value:Math.min(100, 12 + rs * 0.08), color:'#7c3aed'},
       ];
       return React.createElement('div', {className:'space-y-3 mt-5'},
-        React.createElement('h4', {className:'text-sm font-semibold text-slate-300'}, 'Risk Breakdown'),
+        React.createElement('h4', {className:'text-sm font-semibold text-gray-700'}, 'Risk Breakdown'),
         bars.map(function(bar, i) {
           return React.createElement('div', {key:bar.label, className:'animate-fade-in', style:{animationDelay:(i*0.1)+'s'}},
             React.createElement('div', {className:'flex justify-between text-xs mb-1'},
-              React.createElement('span', {className:'text-slate-400'}, bar.label),
+              React.createElement('span', {className:'text-gray-500'}, bar.label),
               React.createElement('span', {className:'font-mono', style:{color:bar.color}}, Math.round(bar.value) + '%')
             ),
-            React.createElement('div', {className:'h-2 bg-slate-800 rounded-full overflow-hidden'},
+            React.createElement('div', {className:'h-2 bg-gray-100 rounded-full overflow-hidden'},
               React.createElement('div', {className:'h-full rounded-full transition-all duration-1000 ease-out',
                 style:{width:bar.value+'%', background:'linear-gradient(90deg, '+bar.color+'88, '+bar.color+')'}})
             )
           );
         }),
-        React.createElement('div', {className:'grid grid-cols-2 gap-3 mt-4 pt-3 border-t border-slate-700/50'},
+        React.createElement('div', {className:'grid grid-cols-2 gap-3 mt-4 pt-3 border-t border-gray-200'},
           React.createElement('div', {className:'text-center'},
-            React.createElement('div', {className:'text-xs text-slate-400 mb-1'}, 'Confidence'),
-            React.createElement('div', {className:'text-lg font-bold text-blue-400'}, Math.round((decision.confidence||0)*100) + '%')
+            React.createElement('div', {className:'text-xs text-gray-500 mb-1'}, 'Confidence'),
+            React.createElement('div', {className:'text-lg font-bold text-indigo-600'}, Math.round((decision.confidence||0)*100) + '%')
           ),
           React.createElement('div', {className:'text-center'},
-            React.createElement('div', {className:'text-xs text-slate-400 mb-1'}, 'Uncertainty'),
-            React.createElement('div', {className:'text-lg font-bold text-purple-400'}, Math.round((1-(decision.confidence||0))*100) + '%')
+            React.createElement('div', {className:'text-xs text-gray-500 mb-1'}, 'Uncertainty'),
+            React.createElement('div', {className:'text-lg font-bold text-purple-600'}, Math.round((1-(decision.confidence||0))*100) + '%')
           )
         )
       );
@@ -570,35 +570,35 @@
           React.createElement('div', {className:'flex-1 min-w-0'},
             React.createElement('div', {className:'flex items-center gap-2 mb-1 flex-wrap'},
               React.createElement(SeverityBadge, {severity:conflict.severity}),
-              React.createElement('span', {className:'text-[10px] text-slate-500 uppercase tracking-wider font-medium'}, (conflict.type||'').replace(/-/g, ' '))
+              React.createElement('span', {className:'text-[10px] text-gray-500 uppercase tracking-wider font-medium'}, (conflict.type||'').replace(/-/g, ' '))
             ),
-            React.createElement('div', {className:'text-sm font-medium leading-snug'}, conflict.description),
+            React.createElement('div', {className:'text-sm font-medium leading-snug text-gray-800'}, conflict.description),
             conflict.drugs && React.createElement('div', {className:'flex gap-1.5 mt-2 flex-wrap'},
               conflict.drugs.map(function(d, i) {
-                return React.createElement('span', {key:i, className:'px-2 py-0.5 bg-slate-800/80 rounded-md text-[11px] text-blue-300 border border-blue-800/30'}, '💊 ' + d);
+                return React.createElement('span', {key:i, className:'px-2 py-0.5 bg-indigo-50 rounded-md text-[11px] text-indigo-700 border border-indigo-200'}, '💊 ' + d);
               })
             )
           ),
-          React.createElement('svg', {className:'w-4 h-4 text-slate-500 flex-shrink-0 transition-transform duration-300 mt-1 ' + (open ? 'rotate-180' : ''), viewBox:'0 0 24 24', fill:'none', stroke:'currentColor', strokeWidth:'2'},
+          React.createElement('svg', {className:'w-4 h-4 text-gray-400 flex-shrink-0 transition-transform duration-300 mt-1 ' + (open ? 'rotate-180' : ''), viewBox:'0 0 24 24', fill:'none', stroke:'currentColor', strokeWidth:'2'},
             React.createElement('path', {d:'M19 9l-7 7-7-7'}))
         ),
-        open && React.createElement('div', {className:'px-4 pb-4 space-y-3 animate-slide-down border-t border-white/5'},
+        open && React.createElement('div', {className:'px-4 pb-4 space-y-3 animate-slide-down border-t border-gray-100'},
           React.createElement('div', {className:'pt-3 space-y-2'},
             conflict.mechanism && React.createElement('div', {className:'flex gap-2 text-xs'},
-              React.createElement('span', {className:'text-slate-500 font-semibold shrink-0 w-24'}, 'Mechanism'),
-              React.createElement('span', {className:'text-slate-300'}, conflict.mechanism)
+              React.createElement('span', {className:'text-gray-500 font-semibold shrink-0 w-24'}, 'Mechanism'),
+              React.createElement('span', {className:'text-gray-700'}, conflict.mechanism)
             ),
             conflict.effect && React.createElement('div', {className:'flex gap-2 text-xs'},
-              React.createElement('span', {className:'text-slate-500 font-semibold shrink-0 w-24'}, 'Clinical Effect'),
-              React.createElement('span', {className:'text-red-300'}, conflict.effect)
+              React.createElement('span', {className:'text-gray-500 font-semibold shrink-0 w-24'}, 'Clinical Effect'),
+              React.createElement('span', {className:'text-red-600'}, conflict.effect)
             ),
             conflict.evidence && React.createElement('div', {className:'flex gap-2 text-xs'},
-              React.createElement('span', {className:'text-slate-500 font-semibold shrink-0 w-24'}, 'Evidence'),
-              React.createElement('span', {className:'text-slate-400'}, conflict.evidence)
+              React.createElement('span', {className:'text-gray-500 font-semibold shrink-0 w-24'}, 'Evidence'),
+              React.createElement('span', {className:'text-gray-600'}, conflict.evidence)
             ),
-            conflict.recommendation && React.createElement('div', {className:'mt-2 p-3 rounded-lg bg-blue-500/5 border border-blue-500/20'},
-              React.createElement('div', {className:'text-[10px] font-bold text-blue-400 uppercase tracking-wider mb-1'}, 'Recommended Action'),
-              React.createElement('span', {className:'text-xs text-blue-200'}, conflict.recommendation)
+            conflict.recommendation && React.createElement('div', {className:'mt-2 p-3 rounded-xl bg-indigo-50 border border-indigo-100'},
+              React.createElement('div', {className:'text-[10px] font-bold text-indigo-600 uppercase tracking-wider mb-1'}, 'Recommended Action'),
+              React.createElement('span', {className:'text-xs text-indigo-700'}, conflict.recommendation)
             )
           )
         )
@@ -612,26 +612,26 @@
     function DebateMessage(props) {
       var speaker = props.speaker;
       var posColors = {
-        against_current: {bg:'bg-red-500/5', border:'border-red-500/20', badge:'bg-red-500/20 text-red-400', label:'CHANGE'},
-        for_current: {bg:'bg-green-500/5', border:'border-green-500/20', badge:'bg-green-500/20 text-green-400', label:'CONTINUE'},
-        synthesis: {bg:'bg-purple-500/5', border:'border-purple-500/20', badge:'bg-purple-500/20 text-purple-400', label:'SYNTHESIS'},
-        neutral: {bg:'bg-blue-500/5', border:'border-blue-500/20', badge:'bg-blue-500/20 text-blue-400', label:'NEUTRAL'}
+        against_current: {bg:'bg-red-50', border:'border-red-200', badge:'bg-red-100 text-red-700', label:'CHANGE'},
+        for_current: {bg:'bg-emerald-50', border:'border-emerald-200', badge:'bg-emerald-100 text-emerald-700', label:'CONTINUE'},
+        synthesis: {bg:'bg-purple-50', border:'border-purple-200', badge:'bg-purple-100 text-purple-700', label:'SYNTHESIS'},
+        neutral: {bg:'bg-blue-50', border:'border-blue-200', badge:'bg-blue-100 text-blue-700', label:'NEUTRAL'}
       };
       var pos = posColors[speaker.position] || posColors.neutral;
 
-      return React.createElement('div', {className:'flex gap-3 p-4 rounded-xl animate-debate-slide ' + pos.bg + ' border ' + pos.border + ' transition-all duration-300 hover:border-opacity-50 hover:translate-x-1'},
+      return React.createElement('div', {className:'flex gap-3 p-4 rounded-2xl animate-debate-slide ' + pos.bg + ' border ' + pos.border + ' transition-all duration-300 hover:shadow-md hover:translate-x-1'},
         React.createElement('div', {className:'flex flex-col items-center gap-1 shrink-0'},
-          React.createElement('div', {className:'w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-lg border border-slate-700'}, speaker.icon),
+          React.createElement('div', {className:'w-10 h-10 rounded-full bg-white flex items-center justify-center text-lg border border-gray-200 shadow-sm'}, speaker.icon),
           React.createElement('div', {className:'px-1.5 py-0.5 rounded text-[9px] font-bold ' + pos.badge}, pos.label)
         ),
         React.createElement('div', {className:'flex-1 min-w-0'},
           React.createElement('div', {className:'flex items-center gap-2 mb-1.5 flex-wrap'},
-            React.createElement('span', {className:'text-sm font-semibold text-slate-200'}, speaker.role),
-            React.createElement('span', {className:'text-[10px] text-slate-500 font-mono'}, Math.round((speaker.confidence||0)*100) + '% confidence')
+            React.createElement('span', {className:'text-sm font-semibold text-gray-800'}, speaker.role),
+            React.createElement('span', {className:'text-[10px] text-gray-400 font-mono'}, Math.round((speaker.confidence||0)*100) + '% confidence')
           ),
-          React.createElement('p', {className:'text-sm text-slate-300 leading-relaxed'}, speaker.argument),
-          speaker.recommendation && React.createElement('div', {className:'mt-2 flex items-start gap-1.5 text-xs text-slate-400'},
-            React.createElement('span', {className:'text-purple-400 mt-0.5'}, '→'),
+          React.createElement('p', {className:'text-sm text-gray-600 leading-relaxed'}, speaker.argument),
+          speaker.recommendation && React.createElement('div', {className:'mt-2 flex items-start gap-1.5 text-xs text-gray-500'},
+            React.createElement('span', {className:'text-purple-500 mt-0.5'}, '→'),
             React.createElement('span', {className:'italic'}, speaker.recommendation)
           )
         )
@@ -661,19 +661,19 @@
         var total = (voteSummary.againstCurrent||0) + (voteSummary.forCurrent||0) + 0.001;
         elements.push(React.createElement('div', {key:'votes', className:'glass-card rounded-xl p-4 animate-fade-in'},
           React.createElement('div', {className:'flex items-center justify-between mb-2'},
-            React.createElement('span', {className:'text-xs font-semibold text-slate-400 uppercase tracking-wider'}, 'Agent Voting Summary'),
-            React.createElement('span', {className:'text-xs text-slate-500'}, debates.length + ' topics debated')
+            React.createElement('span', {className:'text-xs font-semibold text-gray-500 uppercase tracking-wider'}, 'Agent Voting Summary'),
+            React.createElement('span', {className:'text-xs text-gray-400'}, debates.length + ' topics debated')
           ),
           React.createElement('div', {className:'flex items-center gap-3'},
             React.createElement('div', {className:'flex-1'},
-              React.createElement('div', {className:'h-3 rounded-full overflow-hidden flex bg-slate-800'},
-                React.createElement('div', {className:'bg-gradient-to-r from-red-600 to-red-500 transition-all duration-1000', style:{width:((voteSummary.againstCurrent/total)*100)+'%'}}),
-                React.createElement('div', {className:'bg-gradient-to-r from-green-600 to-green-500 transition-all duration-1000', style:{width:((voteSummary.forCurrent/total)*100)+'%'}})
+              React.createElement('div', {className:'h-3 rounded-full overflow-hidden flex bg-gray-100'},
+                React.createElement('div', {className:'bg-gradient-to-r from-red-500 to-red-400 transition-all duration-1000', style:{width:((voteSummary.againstCurrent/total)*100)+'%'}}),
+                React.createElement('div', {className:'bg-gradient-to-r from-emerald-500 to-emerald-400 transition-all duration-1000', style:{width:((voteSummary.forCurrent/total)*100)+'%'}})
               )
             ),
             React.createElement('div', {className:'flex gap-3 text-xs shrink-0'},
-              React.createElement('span', {className:'text-red-400 font-semibold'}, voteSummary.againstCurrent + ' change'),
-              React.createElement('span', {className:'text-green-400 font-semibold'}, voteSummary.forCurrent + ' continue')
+              React.createElement('span', {className:'text-red-600 font-semibold'}, voteSummary.againstCurrent + ' change'),
+              React.createElement('span', {className:'text-emerald-600 font-semibold'}, voteSummary.forCurrent + ' continue')
             )
           )
         ));
@@ -685,29 +685,29 @@
           React.createElement('button', {onClick:function(){setExpandedDebate(expandedDebate===di?-1:di);},
             className:'w-full flex items-center justify-between px-5 py-4 hover:bg-white/[0.02] transition text-left'},
             React.createElement('div', {className:'flex items-center gap-3'},
-              React.createElement('div', {className:'w-8 h-8 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-sm'}, '💬'),
+              React.createElement('div', {className:'w-8 h-8 rounded-lg bg-purple-50 border border-purple-200 flex items-center justify-center text-sm'}, '💬'),
               React.createElement('div', null,
                 React.createElement('div', {className:'flex items-center gap-2'},
                   React.createElement(SeverityBadge, {severity:debate.severity}),
-                  React.createElement('span', {className:'text-sm font-semibold'}, debate.topic)
+                  React.createElement('span', {className:'text-sm font-semibold text-gray-800'}, debate.topic)
                 ),
-                React.createElement('div', {className:'text-[11px] text-slate-500 mt-0.5'},
+                React.createElement('div', {className:'text-[11px] text-gray-400 mt-0.5'},
                   (debate.rounds?debate.rounds.length:0) + ' rounds • ' + (debate.outcome?debate.outcome.forCurrent:0) + ' for / ' + (debate.outcome?debate.outcome.againstCurrent:0) + ' against')
               )
             ),
-            React.createElement('svg', {className:'w-4 h-4 text-slate-500 transition-transform duration-300 ' + (expandedDebate===di?'rotate-180':''),
+            React.createElement('svg', {className:'w-4 h-4 text-gray-400 transition-transform duration-300 ' + (expandedDebate===di?'rotate-180':''),
               viewBox:'0 0 24 24', fill:'none', stroke:'currentColor', strokeWidth:'2'},
               React.createElement('path', {d:'M19 9l-7 7-7-7'}))
           ),
-          expandedDebate === di && React.createElement('div', {className:'px-5 pb-5 animate-slide-down border-t border-white/5 max-h-[60vh] overflow-y-auto debate-scroll'},
+          expandedDebate === di && React.createElement('div', {className:'px-5 pb-5 animate-slide-down border-t border-gray-100 max-h-[60vh] overflow-y-auto debate-scroll'},
             debate.rounds && debate.rounds.map(function(round, ri) {
               return React.createElement('div', {key:ri, className:'animate-round-reveal', style:{animationDelay:(ri*0.15)+'s'}},
                 React.createElement('div', {className:'flex items-center gap-2 mb-3'},
-                  React.createElement('div', {className:'w-6 h-6 rounded-full bg-gradient-to-br from-slate-700 to-slate-800 flex items-center justify-center text-[10px] font-bold text-slate-300 border border-slate-600 shadow-lg shadow-black/20'}, round.round),
-                  React.createElement('span', {className:'text-xs font-semibold text-slate-400 uppercase tracking-wider'}, round.title),
-                  React.createElement('div', {className:'flex-1 h-px bg-gradient-to-r from-slate-700 to-transparent ml-2'})
+                  React.createElement('div', {className:'w-6 h-6 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-[10px] font-bold text-white shadow-sm'}, round.round),
+                  React.createElement('span', {className:'text-xs font-semibold text-gray-500 uppercase tracking-wider'}, round.title),
+                  React.createElement('div', {className:'flex-1 h-px bg-gradient-to-r from-gray-200 to-transparent ml-2'})
                 ),
-                React.createElement('div', {className:'space-y-3 ml-3 border-l-2 border-slate-800 pl-4'},
+                React.createElement('div', {className:'space-y-3 ml-3 border-l-2 border-gray-200 pl-4'},
                   round.speakers && round.speakers.map(function(speaker, si) {
                     return React.createElement('div', {key:si, className:'animate-debate-slide', style:{animationDelay:(si*0.12)+'s'}},
                       React.createElement(DebateMessage, {speaker:speaker})
@@ -722,17 +722,17 @@
 
       // Consensus
       if (consensus && showConsensus) {
-        elements.push(React.createElement('div', {key:'consensus', className:'glass-card rounded-xl p-5 animate-fade-in-scale', style:{borderColor:'rgba(139,92,246,0.3)'}},
+        elements.push(React.createElement('div', {key:'consensus', className:'glass-card rounded-xl p-5 animate-fade-in-scale', style:{borderColor:'rgba(124,58,237,0.2)'}},
           React.createElement('div', {className:'flex items-center gap-3 mb-3'},
-            React.createElement('div', {className:'w-10 h-10 rounded-full bg-purple-500/10 border border-purple-500/30 flex items-center justify-center animate-breathe'},
+            React.createElement('div', {className:'w-10 h-10 rounded-full bg-purple-50 border border-purple-200 flex items-center justify-center animate-breathe'},
               React.createElement('span', {className:'text-lg'}, '🤝')
             ),
             React.createElement('div', null,
-              React.createElement('div', {className:'text-xs font-bold text-purple-400 uppercase tracking-wider'}, 'Consensus Reached'),
-              React.createElement('div', {className:'text-[10px] text-slate-500'}, 'All agents have concluded deliberation')
+              React.createElement('div', {className:'text-xs font-bold text-purple-600 uppercase tracking-wider'}, 'Consensus Reached'),
+              React.createElement('div', {className:'text-[10px] text-gray-400'}, 'All agents have concluded deliberation')
             )
           ),
-          React.createElement('p', {className:'text-sm text-slate-300 leading-relaxed'}, consensus)
+          React.createElement('p', {className:'text-sm text-gray-600 leading-relaxed'}, consensus)
         ));
       }
 
@@ -758,14 +758,14 @@
           title:'Diagnosed: ' + (c.name||'').replace(/_/g, ' '), detail:'ICD: ' + (c.code||'N/A') + ' • Status: ' + c.status});
       });
       if (patient.medications) patient.medications.forEach(function(m) {
-        events.push({date:'', type:'prescription', icon:'💊', color:'#3b82f6',
+        events.push({date:'', type:'prescription', icon:'💊', color:'#4f46e5',
           title:'Prescribed: ' + m.name, detail:(m.dose||'?') + (m.unit||'') + ' ' + (m.frequency||'') + ' by ' + (m.prescriber||'Unknown')});
       });
       if (patient.labResults) patient.labResults.forEach(function(l) {
         var abnormal = l.referenceRange && l.value && typeof l.value === 'number' &&
           ((l.referenceRange.startsWith('<') && l.value >= parseFloat(l.referenceRange.slice(1).trim())) ||
            (l.referenceRange.startsWith('>') && l.value <= parseFloat(l.referenceRange.slice(1).trim())));
-        events.push({date:l.date||'', type:'lab', icon:abnormal?'🔴':'🟢', color:abnormal?'#ef4444':'#10b981',
+        events.push({date:l.date||'', type:'lab', icon:abnormal?'🔴':'🟢', color:abnormal?'#dc2626':'#059669',
           title:'Lab: ' + l.test, detail:'Result: ' + l.value + (l.unit?' '+l.unit:'') + ' (ref: ' + l.referenceRange + ')'});
       });
       if (conflicts && conflicts.length > 0) {
@@ -773,7 +773,7 @@
           title:conflicts.length + ' Conflicts Detected', detail:'AI analysis found ' + conflicts.filter(function(c){return c.severity==='critical'||c.severity==='high';}).length + ' high-priority issues'});
       }
       if (decision) {
-        events.push({date:new Date().toISOString().split('T')[0], type:'recommendation', icon:'⚖️', color:'#8b5cf6',
+        events.push({date:new Date().toISOString().split('T')[0], type:'recommendation', icon:'⚖️', color:'#7c3aed',
           title:'AI Recommendation Generated', detail:'Risk Score: ' + decision.riskScore + '/100 • ' + decision.riskLevel + ' risk'});
       }
       events.sort(function(a, b) { return (a.date||'z').localeCompare(b.date||'z'); });
@@ -781,7 +781,7 @@
       return React.createElement('div', {className:'space-y-1'},
         React.createElement('h3', {className:'text-lg font-bold gradient-text mb-4'}, 'Patient Journey Timeline'),
         React.createElement('div', {className:'relative pl-8'},
-          React.createElement('div', {className:'absolute left-3 top-2 bottom-2 w-0.5 bg-gradient-to-b from-blue-500/50 via-purple-500/50 to-green-500/50'}),
+          React.createElement('div', {className:'absolute left-3 top-2 bottom-2 w-0.5 bg-gradient-to-b from-indigo-300 via-purple-300 to-emerald-300'}),
           events.map(function(event, i) {
             return React.createElement('div', {key:i, className:'relative mb-4 animate-fade-in-left', style:{animationDelay:(i*0.06)+'s'}},
               React.createElement('div', {className:'absolute -left-5 top-3 w-3 h-3 rounded-full border-2', style:{borderColor:event.color, background:event.color+'33'}}),
@@ -791,9 +791,9 @@
                   React.createElement('div', {className:'flex-1 min-w-0'},
                     React.createElement('div', {className:'flex items-center gap-2 flex-wrap'},
                       React.createElement('span', {className:'text-sm font-medium'}, event.title),
-                      event.date && React.createElement('span', {className:'text-[10px] font-mono text-slate-500'}, event.date)
+                      event.date && React.createElement('span', {className:'text-[10px] font-mono text-gray-400'}, event.date)
                     ),
-                    React.createElement('div', {className:'text-xs text-slate-400 mt-0.5'}, event.detail)
+                    React.createElement('div', {className:'text-xs text-gray-500 mt-0.5'}, event.detail)
                   )
                 )
               )
@@ -846,9 +846,9 @@
       var controlElements = [];
       // Action select
       controlElements.push(React.createElement('div', {key:'action'},
-        React.createElement('label', {className:'block text-xs text-slate-400 mb-1.5 font-medium'}, 'Action'),
+        React.createElement('label', {className:'block text-xs text-gray-500 mb-1.5 font-medium'}, 'Action'),
         React.createElement('select', {value:action, onChange:function(e){setAction(e.target.value);},
-          className:'w-full bg-slate-800/80 border border-slate-600/50 rounded-lg px-3 py-2.5 text-sm focus:border-blue-500 outline-none transition'},
+          className:'w-full bg-white border border-gray-200 rounded-xl px-3 py-2.5 text-sm text-gray-800 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition'},
           React.createElement('option', {value:'remove'}, 'Remove medication'),
           React.createElement('option', {value:'add'}, 'Add medication'),
           React.createElement('option', {value:'modify'}, 'Modify dosage')
@@ -856,27 +856,27 @@
       ));
       // Medication select/input
       controlElements.push(React.createElement('div', {key:'med'},
-        React.createElement('label', {className:'block text-xs text-slate-400 mb-1.5 font-medium'}, 'Medication'),
+        React.createElement('label', {className:'block text-xs text-gray-500 mb-1.5 font-medium'}, 'Medication'),
         action === 'remove' ?
           React.createElement('select', {value:medName, onChange:function(e){setMedName(e.target.value);},
-            className:'w-full bg-slate-800/80 border border-slate-600/50 rounded-lg px-3 py-2.5 text-sm focus:border-blue-500 outline-none transition'},
+            className:'w-full bg-white border border-gray-200 rounded-xl px-3 py-2.5 text-sm text-gray-800 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition'},
             React.createElement('option', {value:''}, 'Select medication...'),
             meds.map(function(m){return React.createElement('option', {key:m, value:m}, m);})
           ) :
           React.createElement('input', {value:medName, onChange:function(e){setMedName(e.target.value);}, placeholder:'Enter drug name...',
-            className:'w-full bg-slate-800/80 border border-slate-600/50 rounded-lg px-3 py-2.5 text-sm focus:border-blue-500 outline-none transition'})
+            className:'w-full bg-white border border-gray-200 rounded-xl px-3 py-2.5 text-sm text-gray-800 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition'})
       ));
       // Dose slider or button
       if (action === 'modify') {
         controlElements.push(React.createElement('div', {key:'dose'},
-          React.createElement('label', {className:'block text-xs text-slate-400 mb-1.5 font-medium'}, 'New Dose: ' + newDose + 'mg'),
+          React.createElement('label', {className:'block text-xs text-gray-500 mb-1.5 font-medium'}, 'New Dose: ' + newDose + 'mg'),
           React.createElement('input', {type:'range', min:'5', max:'500', step:'5', value:newDose, onChange:function(e){setNewDose(Number(e.target.value));},
-            className:'w-full accent-blue-500 mt-2'})
+            className:'w-full accent-indigo-500 mt-2'})
         ));
       } else {
         controlElements.push(React.createElement('div', {key:'btn', className:'flex items-end'},
           React.createElement('button', {onClick:runSimulation, disabled:loading||!medName,
-            className:'w-full px-5 py-2.5 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 disabled:from-slate-700 disabled:to-slate-700 rounded-lg font-semibold text-sm transition-all duration-300 flex items-center justify-center gap-2'},
+            className:'w-full px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 disabled:from-gray-200 disabled:to-gray-200 disabled:text-gray-400 text-white rounded-xl font-semibold text-sm transition-all duration-300 flex items-center justify-center gap-2 shadow-md shadow-indigo-200'},
             loading ?
               React.createElement(React.Fragment, null,
                 React.createElement('svg', {className:'w-4 h-4 animate-spin-slow', viewBox:'0 0 24 24', fill:'none'},
@@ -891,12 +891,12 @@
       var content = [];
       // Controls card
       content.push(React.createElement('div', {key:'controls', className:'glass-card rounded-xl p-5'},
-        React.createElement('h4', {className:'text-sm font-semibold text-slate-300 mb-4 flex items-center gap-2'},
+        React.createElement('h4', {className:'text-sm font-semibold text-gray-700 mb-4 flex items-center gap-2'},
           React.createElement('span', {className:'text-lg'}, '🧪'), ' Simulation Parameters'),
         React.createElement('div', {className:'grid grid-cols-1 md:grid-cols-3 gap-4'}, controlElements),
         action === 'modify' && React.createElement('div', {className:'mt-4'},
           React.createElement('button', {onClick:runSimulation, disabled:loading||!medName,
-            className:'w-full px-5 py-2.5 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 disabled:from-slate-700 disabled:to-slate-700 rounded-lg font-semibold text-sm transition-all duration-300 flex items-center justify-center gap-2'},
+            className:'w-full px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 disabled:from-gray-200 disabled:to-gray-200 disabled:text-gray-400 text-white rounded-xl font-semibold text-sm transition-all duration-300 flex items-center justify-center gap-2 shadow-md shadow-indigo-200'},
             loading ? 'Simulating...' : '🔮 Run Simulation')
         )
       ));
@@ -912,53 +912,53 @@
       if (result && !result.error && !loading) {
         var resultElements = [];
         // Impact summary
-        resultElements.push(React.createElement('div', {key:'impact', className:'glass-card rounded-xl p-5 ' + (improved?'border-green-500/30':worsened?'border-red-500/30':'')},
+        resultElements.push(React.createElement('div', {key:'impact', className:'glass-card rounded-xl p-5 ' + (improved?'border-emerald-200':worsened?'border-red-200':'')},
           React.createElement('div', {className:'flex items-center justify-between mb-4'},
             React.createElement('div', {className:'flex items-center gap-3'},
-              React.createElement('div', {className:'w-10 h-10 rounded-full flex items-center justify-center text-lg ' + (improved?'bg-green-500/10':'bg-red-500/10')}, improved?'📉':'📈'),
+              React.createElement('div', {className:'w-10 h-10 rounded-full flex items-center justify-center text-lg ' + (improved?'bg-emerald-50':'bg-red-50')}, improved?'📉':'📈'),
               React.createElement('div', null,
-                React.createElement('div', {className:'text-sm font-bold ' + (improved?'text-green-400':'text-red-400')},
+                React.createElement('div', {className:'text-sm font-bold ' + (improved?'text-emerald-600':'text-red-600')},
                   improved ? 'Risk Decreased' : worsened ? 'Risk Increased' : 'Risk Unchanged'),
-                React.createElement('div', {className:'text-xs text-slate-400'}, 'Impact of medication change')
+                React.createElement('div', {className:'text-xs text-gray-500'}, 'Impact of medication change')
               )
             ),
-            React.createElement('div', {className:'text-3xl font-black ' + (improved?'text-green-400':'text-red-400')},
+            React.createElement('div', {className:'text-3xl font-black ' + (improved?'text-emerald-600':'text-red-600')},
               (result.delta.riskScoreChange > 0 ? '+' : '') + result.delta.riskScoreChange)
           ),
           // Before/After
           React.createElement('div', {className:'grid grid-cols-2 gap-4'},
-            React.createElement('div', {className:'p-4 rounded-lg bg-slate-800/50 border border-slate-700/50'},
-              React.createElement('div', {className:'text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2'}, 'Before'),
-              React.createElement('div', {className:'text-2xl font-bold text-slate-300'}, result.before.riskScore, React.createElement('span', {className:'text-sm text-slate-500'}, '/100')),
-              React.createElement('div', {className:'text-xs text-slate-400 mt-1'}, result.before.riskLevel + ' risk • ' + result.before.conflictCount + ' conflicts')
+            React.createElement('div', {className:'p-4 rounded-xl bg-gray-50 border border-gray-200'},
+              React.createElement('div', {className:'text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2'}, 'Before'),
+              React.createElement('div', {className:'text-2xl font-bold text-gray-700'}, result.before.riskScore, React.createElement('span', {className:'text-sm text-gray-400'}, '/100')),
+              React.createElement('div', {className:'text-xs text-gray-500 mt-1'}, result.before.riskLevel + ' risk • ' + result.before.conflictCount + ' conflicts')
             ),
-            React.createElement('div', {className:'p-4 rounded-lg border ' + (improved?'bg-green-500/5 border-green-500/20':'bg-red-500/5 border-red-500/20')},
-              React.createElement('div', {className:'text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2'}, 'After'),
-              React.createElement('div', {className:'text-2xl font-bold ' + (improved?'text-green-400':'text-red-400')}, result.after.riskScore, React.createElement('span', {className:'text-sm opacity-60'}, '/100')),
-              React.createElement('div', {className:'text-xs text-slate-400 mt-1'}, result.after.riskLevel + ' risk • ' + result.after.conflictCount + ' conflicts')
+            React.createElement('div', {className:'p-4 rounded-xl border ' + (improved?'bg-emerald-50 border-emerald-200':'bg-red-50 border-red-200')},
+              React.createElement('div', {className:'text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2'}, 'After'),
+              React.createElement('div', {className:'text-2xl font-bold ' + (improved?'text-emerald-600':'text-red-600')}, result.after.riskScore, React.createElement('span', {className:'text-sm opacity-60'}, '/100')),
+              React.createElement('div', {className:'text-xs text-gray-500 mt-1'}, result.after.riskLevel + ' risk • ' + result.after.conflictCount + ' conflicts')
             )
           ),
           // Resolved/New conflicts
           result.delta.resolvedConflicts && result.delta.resolvedConflicts.length > 0 && React.createElement('div', {className:'mt-3'},
-            React.createElement('div', {className:'text-[10px] font-bold text-green-400 uppercase tracking-wider mb-1'}, 'Resolved Conflicts'),
-            result.delta.resolvedConflicts.map(function(c, i) { return React.createElement('div', {key:i, className:'flex items-center gap-2 text-xs text-green-300 py-0.5'}, '✓ ' + c); })
+            React.createElement('div', {className:'text-[10px] font-bold text-emerald-600 uppercase tracking-wider mb-1'}, 'Resolved Conflicts'),
+            result.delta.resolvedConflicts.map(function(c, i) { return React.createElement('div', {key:i, className:'flex items-center gap-2 text-xs text-emerald-700 py-0.5'}, '✓ ' + c); })
           ),
           result.delta.newConflicts && result.delta.newConflicts.length > 0 && React.createElement('div', {className:'mt-3'},
-            React.createElement('div', {className:'text-[10px] font-bold text-red-400 uppercase tracking-wider mb-1'}, 'New Conflicts'),
-            result.delta.newConflicts.map(function(c, i) { return React.createElement('div', {key:i, className:'flex items-center gap-2 text-xs text-red-300 py-0.5'}, '✗ ' + c); })
+            React.createElement('div', {className:'text-[10px] font-bold text-red-600 uppercase tracking-wider mb-1'}, 'New Conflicts'),
+            result.delta.newConflicts.map(function(c, i) { return React.createElement('div', {key:i, className:'flex items-center gap-2 text-xs text-red-600 py-0.5'}, '✗ ' + c); })
           ),
           // Improvement pct
-          improved && result.before.riskScore > 0 && React.createElement('div', {className:'mt-4 p-3 rounded-lg bg-green-500/5 border border-green-500/20 text-center'},
-            React.createElement('span', {className:'text-green-400 font-bold text-lg'}, 'Risk reduced by ' + Math.round(Math.abs(result.delta.riskScoreChange) / result.before.riskScore * 100) + '%')
+          improved && result.before.riskScore > 0 && React.createElement('div', {className:'mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-center'},
+            React.createElement('span', {className:'text-emerald-600 font-bold text-lg'}, 'Risk reduced by ' + Math.round(Math.abs(result.delta.riskScoreChange) / result.before.riskScore * 100) + '%')
           ),
-          React.createElement('div', {className:'mt-3 text-xs text-slate-500 italic'}, result.delta.summary)
+          React.createElement('div', {className:'mt-3 text-xs text-gray-400 italic'}, result.delta.summary)
         ));
         content.push(React.createElement('div', {key:'results', className:'animate-fade-in-up space-y-4'}, resultElements));
       }
 
       if (result && result.error) {
-        content.push(React.createElement('div', {key:'error', className:'glass-card rounded-xl p-4 border-red-500/30 animate-fade-in'},
-          React.createElement('div', {className:'text-red-400 text-sm'}, 'Error: ' + result.error)
+        content.push(React.createElement('div', {key:'error', className:'glass-card rounded-xl p-4 border-red-200 animate-fade-in'},
+          React.createElement('div', {className:'text-red-600 text-sm'}, 'Error: ' + result.error)
         ));
       }
 
@@ -992,9 +992,9 @@
         ),
         // Bottom indicator
         props.stepLabel && React.createElement('div', {className:'absolute bottom-8 left-1/2 pointer-events-auto', style:{transform:'translateX(-50%)'}},
-          React.createElement('div', {className:'glass-strong rounded-full px-6 py-3 flex items-center gap-3 animate-fade-in-up', style:{boxShadow:'0 25px 50px -12px rgba(0,0,0,0.5)'}},
-            React.createElement('div', {className:'w-2 h-2 rounded-full bg-blue-400 pulse-dot'}),
-            React.createElement('span', {className:'text-sm font-medium text-slate-200'}, props.stepLabel)
+          React.createElement('div', {className:'glass-strong rounded-full px-6 py-3 flex items-center gap-3 animate-fade-in-up shadow-xl'},
+            React.createElement('div', {className:'w-2 h-2 rounded-full bg-indigo-500 pulse-dot'}),
+            React.createElement('span', {className:'text-sm font-medium text-gray-800'}, props.stepLabel)
           )
         )
       );
@@ -1018,14 +1018,14 @@
         return null;
       }
 
-      return React.createElement('aside', {className:'sidebar-desktop fixed left-0 top-0 bottom-0 w-[240px] z-40 flex flex-col glass-strong', style:{borderRight:'1px solid rgba(255,255,255,0.05)'}},
+      return React.createElement('aside', {className:'sidebar-desktop fixed left-0 top-0 bottom-0 w-[240px] z-40 flex flex-col glass-strong', style:{borderRight:'1px solid rgba(0,0,0,0.06)'}},
         // Logo
-        React.createElement('div', {className:'p-5', style:{borderBottom:'1px solid rgba(255,255,255,0.05)'}},
+        React.createElement('div', {className:'p-5', style:{borderBottom:'1px solid rgba(0,0,0,0.06)'}},
           React.createElement('div', {className:'flex items-center gap-3'},
-            React.createElement('div', {className:'w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-lg', style:{boxShadow:'0 4px 15px rgba(59,130,246,0.2)'}}, '🏥'),
+            React.createElement('div', {className:'w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-lg shadow-md shadow-indigo-200'}, '🏥'),
             React.createElement('div', null,
               React.createElement('h1', {className:'text-sm font-extrabold tracking-tight gradient-text'}, 'MEDCHAIN AI'),
-              React.createElement('p', {className:'text-[10px] text-slate-500'}, 'Clinical Intelligence')
+              React.createElement('p', {className:'text-[10px] text-gray-400'}, 'Clinical Intelligence')
             )
           )
         ),
@@ -1034,8 +1034,8 @@
           NAV_ITEMS.map(function(item) {
             var status = getNavStatus(item.id);
             return React.createElement('button', {key:item.id, onClick:function(){setActiveSection(item.id);},
-              className:'nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ' +
-                (activeSection === item.id ? 'active' : 'text-slate-400 hover:text-slate-200 hover:bg-white/[0.03]')},
+              className:'nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ' +
+                (activeSection === item.id ? 'active' : 'text-gray-500 hover:text-gray-800 hover:bg-gray-50')},
               React.createElement(NavIcon, {d:item.icon, size:18}),
               React.createElement('span', {className:'flex-1 text-left'}, item.label),
               status && React.createElement(StatusBadge, {status:status, size:'xs'})
@@ -1043,23 +1043,23 @@
           })
         ),
         // Agent status panel
-        React.createElement('div', {className:'px-3 py-3', style:{borderTop:'1px solid rgba(255,255,255,0.05)'}},
-          React.createElement('div', {className:'text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-2 px-2'}, 'Agent Status'),
+        React.createElement('div', {className:'px-3 py-3', style:{borderTop:'1px solid rgba(0,0,0,0.06)'}},
+          React.createElement('div', {className:'text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-2 px-2'}, 'Agent Status'),
           React.createElement('div', {className:'space-y-1'},
             AGENT_DEFS.slice(0, 5).map(function(agent) {
               return React.createElement('div', {key:agent.id, className:'flex items-center gap-2 px-2 py-1.5 rounded text-xs'},
                 React.createElement('div', {className:'w-1.5 h-1.5 rounded-full transition-colors duration-300 ' +
-                  (agentStatuses[agent.id]==='complete' ? 'bg-green-400' :
-                   agentStatuses[agent.id]==='running' ? 'bg-blue-400 pulse-dot' : 'bg-slate-600')}),
-                React.createElement('span', {className:'text-slate-400 truncate'}, agent.name)
+                  (agentStatuses[agent.id]==='complete' ? 'bg-emerald-500' :
+                   agentStatuses[agent.id]==='running' ? 'bg-indigo-500 pulse-dot' : 'bg-gray-300')}),
+                React.createElement('span', {className:'text-gray-500 truncate'}, agent.name)
               );
             })
           )
         ),
         // Demo mode button
-        React.createElement('div', {className:'p-3', style:{borderTop:'1px solid rgba(255,255,255,0.05)'}},
+        React.createElement('div', {className:'p-3', style:{borderTop:'1px solid rgba(0,0,0,0.06)'}},
           React.createElement('button', {onClick:onDemoMode,
-            className:'w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600/20 to-purple-600/20 border border-blue-500/30 hover:border-blue-400/50 text-sm font-semibold text-blue-400 hover:text-blue-300 transition-all duration-300 flex items-center justify-center gap-2'},
+            className:'w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 hover:border-indigo-300 text-sm font-semibold text-indigo-600 hover:text-indigo-700 transition-all duration-300 flex items-center justify-center gap-2'},
             '▶ Demo Mode')
         )
       );
@@ -1070,11 +1070,11 @@
     // ═══════════════════════════════════════════════════════
 
     function MobileNav(props) {
-      return React.createElement('div', {className:'mobile-nav-bar fixed bottom-0 left-0 right-0 z-50 glass-strong px-2 py-1.5 justify-around', style:{display:'none', borderTop:'1px solid rgba(255,255,255,0.05)'}},
+      return React.createElement('div', {className:'mobile-nav-bar fixed bottom-0 left-0 right-0 z-50 glass-strong px-2 py-1.5 justify-around', style:{display:'none', borderTop:'1px solid rgba(0,0,0,0.06)'}},
         NAV_ITEMS.slice(0, 5).map(function(item) {
           return React.createElement('button', {key:item.id, onClick:function(){props.setActiveSection(item.id);},
             className:'flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] ' +
-              (props.activeSection === item.id ? 'text-blue-400' : 'text-slate-500')},
+              (props.activeSection === item.id ? 'text-indigo-600' : 'text-gray-400')},
             React.createElement(NavIcon, {d:item.icon, size:18}),
             React.createElement('span', null, item.label.split(' ')[0])
           );
@@ -1091,50 +1091,50 @@
       if (!patient) return null;
 
       var riskColors = {
-        low:'text-green-400 bg-green-500/10 border-green-500/20',
-        medium:'text-amber-400 bg-amber-500/10 border-amber-500/20',
-        high:'text-red-400 bg-red-500/10 border-red-500/20',
-        critical:'text-purple-400 bg-purple-500/10 border-purple-500/20'
+        low:'text-emerald-600 bg-emerald-50 border-emerald-200',
+        medium:'text-amber-600 bg-amber-50 border-amber-200',
+        high:'text-red-600 bg-red-50 border-red-200',
+        critical:'text-purple-600 bg-purple-50 border-purple-200'
       };
       var rc = decision ? (riskColors[decision.riskLevel] || '') : '';
-      var scoreColors = {low:'#10b981', medium:'#f59e0b', high:'#ef4444', critical:'#7c3aed'};
+      var scoreColors = {low:'#059669', medium:'#d97706', high:'#dc2626', critical:'#7c3aed'};
 
       return React.createElement('div', {className:'glass-card rounded-2xl p-6 mb-5 animate-fade-in-up'},
         React.createElement('div', {className:'flex flex-col lg:flex-row lg:items-start gap-5'},
           // Patient identity
           React.createElement('div', {className:'flex-1'},
             React.createElement('div', {className:'flex items-start gap-4'},
-              React.createElement('div', {className:'w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500/20 to-purple-500/20 border border-blue-500/20 flex items-center justify-center text-2xl shrink-0'},
+              React.createElement('div', {className:'w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-100 flex items-center justify-center text-2xl shrink-0'},
                 patient.demographics && patient.demographics.sex === 'female' ? '👩‍⚕️' : '👨‍⚕️'),
               React.createElement('div', null,
                 React.createElement('div', {className:'flex items-center gap-3 flex-wrap'},
                   React.createElement('h2', {className:'text-xl font-extrabold tracking-tight'}, patient.demographics ? patient.demographics.name : ''),
                   decision && React.createElement('span', {className:'px-2.5 py-0.5 rounded-full text-xs font-bold border ' + rc},
                     (decision.riskLevel||'').toUpperCase() + ' RISK'),
-                  React.createElement('span', {className:'px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20'}, 'SYNTHETIC')
+                  React.createElement('span', {className:'px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200'}, 'SYNTHETIC')
                 ),
-                React.createElement('div', {className:'text-sm text-slate-400 mt-1 flex items-center gap-2 flex-wrap'},
+                React.createElement('div', {className:'text-sm text-gray-500 mt-1 flex items-center gap-2 flex-wrap'},
                   React.createElement('span', null, (patient.demographics?patient.demographics.age:'') + 'yo'),
-                  React.createElement('span', {className:'text-slate-600'}, '•'),
+                  React.createElement('span', {className:'text-gray-300'}, '•'),
                   React.createElement('span', null, patient.demographics?patient.demographics.sex:''),
-                  React.createElement('span', {className:'text-slate-600'}, '•'),
+                  React.createElement('span', {className:'text-gray-300'}, '•'),
                   React.createElement('span', null, (patient.conditions?patient.conditions.length:0) + ' conditions'),
-                  React.createElement('span', {className:'text-slate-600'}, '•'),
+                  React.createElement('span', {className:'text-gray-300'}, '•'),
                   React.createElement('span', null, (patient.medications?patient.medications.length:0) + ' medications'),
-                  React.createElement('span', {className:'text-slate-600'}, '•'),
-                  React.createElement('span', {className:'font-mono text-xs text-slate-500'}, patient.id)
+                  React.createElement('span', {className:'text-gray-300'}, '•'),
+                  React.createElement('span', {className:'font-mono text-xs text-gray-400'}, patient.id)
                 ),
                 // Condition chips
                 React.createElement('div', {className:'flex flex-wrap gap-1.5 mt-3'},
                   (patient.conditions||[]).map(function(c, i) {
-                    return React.createElement('span', {key:i, className:'px-2 py-0.5 bg-slate-800/80 border border-slate-700/50 rounded-md text-[11px] text-slate-300'},
+                    return React.createElement('span', {key:i, className:'px-2 py-0.5 bg-gray-50 border border-gray-200 rounded-lg text-[11px] text-gray-600'},
                       '🩺 ' + (c.name||'').replace(/_/g, ' '));
                   })
                 ),
                 // Medication chips
                 React.createElement('div', {className:'flex flex-wrap gap-1.5 mt-1.5'},
                   (patient.medications||[]).map(function(m, i) {
-                    return React.createElement('span', {key:i, className:'px-2 py-0.5 bg-blue-950/50 border border-blue-800/30 rounded-md text-[11px] text-blue-300'},
+                    return React.createElement('span', {key:i, className:'px-2 py-0.5 bg-indigo-50 border border-indigo-100 rounded-lg text-[11px] text-indigo-700'},
                       '💊 ' + m.name + (m.dailyDose ? ' ' + m.dailyDose + (m.unit||'') : ''));
                   })
                 )
@@ -1144,8 +1144,8 @@
           // Analysis action
           React.createElement('div', {className:'shrink-0 flex flex-col items-end gap-3'},
             React.createElement('button', {onClick:onRunPipeline, disabled:loading,
-              className:'px-7 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 disabled:from-slate-700 disabled:to-slate-700 rounded-xl font-bold text-sm transition-all duration-300 flex items-center gap-2',
-              style:{boxShadow:'0 4px 15px rgba(59,130,246,0.2)'}},
+              className:'px-7 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 disabled:from-gray-200 disabled:to-gray-200 disabled:text-gray-400 text-white rounded-xl font-bold text-sm transition-all duration-300 flex items-center gap-2 shadow-lg shadow-indigo-200',
+              style:{boxShadow:'0 4px 15px rgba(79,70,229,0.2)'}},
               loading ?
                 React.createElement(React.Fragment, null,
                   React.createElement('svg', {className:'w-4 h-4 animate-spin-slow', viewBox:'0 0 24 24', fill:'none'},
@@ -1154,15 +1154,15 @@
                 React.createElement(React.Fragment, null, '▶ Run Full Analysis')
             ),
             decision && React.createElement('div', {className:'text-right'},
-              React.createElement('div', {className:'text-xs text-slate-500'}, 'Risk Score'),
-              React.createElement('div', {className:'text-2xl font-black', style:{color:scoreColors[decision.riskLevel]||'#64748b'}},
-                decision.riskScore, React.createElement('span', {className:'text-sm text-slate-500'}, '/100'))
+              React.createElement('div', {className:'text-xs text-gray-400'}, 'Risk Score'),
+              React.createElement('div', {className:'text-2xl font-black', style:{color:scoreColors[decision.riskLevel]||'#9ca3af'}},
+                decision.riskScore, React.createElement('span', {className:'text-sm text-gray-400'}, '/100'))
             )
           )
         ),
         // Pipeline progress
-        pipelineActive && React.createElement('div', {className:'mt-5 pt-4 animate-fade-in', style:{borderTop:'1px solid rgba(255,255,255,0.05)'}},
-          React.createElement('div', {className:'text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-3'}, 'Clinical Conflict Resolution Pipeline'),
+        pipelineActive && React.createElement('div', {className:'mt-5 pt-4 animate-fade-in', style:{borderTop:'1px solid rgba(0,0,0,0.06)'}},
+          React.createElement('div', {className:'text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-3'}, 'Clinical Conflict Resolution Pipeline'),
           React.createElement(PipelineProgressBar, {steps:PIPELINE_STAGES, currentStage:currentPipelineStage})
         )
       );
@@ -1187,18 +1187,18 @@
           patients.map(function(p, i) {
             return React.createElement('button', {key:p.id, onClick:function(){onSelectPatient(p.id);},
               className:'glass-card rounded-xl p-4 text-left transition-all duration-300 hover:scale-[1.02] animate-fade-in-up ' +
-                (selectedPatient && selectedPatient.id === p.id ? 'border-blue-500/40 ring-1 ring-blue-500/20' : ''),
+                (selectedPatient && selectedPatient.id === p.id ? 'border-indigo-300 ring-1 ring-indigo-100' : ''),
               style:{animationDelay:(i*0.06)+'s'}},
               React.createElement('div', {className:'flex items-start gap-3'},
-                React.createElement('div', {className:'w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500/10 to-purple-500/10 border border-blue-500/10 flex items-center justify-center text-lg shrink-0'},
+                React.createElement('div', {className:'w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-100 flex items-center justify-center text-lg shrink-0'},
                   i%2===0 ? '👩' : '👨'),
                 React.createElement('div', {className:'min-w-0'},
-                  React.createElement('div', {className:'font-semibold text-sm'}, p.name),
-                  React.createElement('div', {className:'text-[11px] text-slate-400 mt-0.5'}, 'Age ' + p.age + ' • ' + p.conditions + ' conditions • ' + p.medications + ' meds')
+                  React.createElement('div', {className:'font-semibold text-sm text-gray-800'}, p.name),
+                  React.createElement('div', {className:'text-[11px] text-gray-400 mt-0.5'}, 'Age ' + p.age + ' • ' + p.conditions + ' conditions • ' + p.medications + ' meds')
                 )
               ),
-              selectedPatient && selectedPatient.id === p.id && React.createElement('div', {className:'mt-2 flex items-center gap-1.5 text-[10px] text-blue-400 font-medium'},
-                React.createElement('div', {className:'w-1.5 h-1.5 rounded-full bg-blue-400'}), ' Selected')
+              selectedPatient && selectedPatient.id === p.id && React.createElement('div', {className:'mt-2 flex items-center gap-1.5 text-[10px] text-indigo-600 font-medium'},
+                React.createElement('div', {className:'w-1.5 h-1.5 rounded-full bg-indigo-500'}), ' Selected')
             );
           })
         )
@@ -1211,13 +1211,13 @@
             React.createElement('span', {className:'text-xl'}, '📊'), ' Analysis Overview'),
           React.createElement('div', {className:'grid grid-cols-2 lg:grid-cols-4 gap-3'},
             React.createElement(MetricCard, {label:'Risk Score', value:decision?decision.riskScore:0, icon:'🎯',
-              color:(scoreColors[decision?decision.riskLevel:'']||'#64748b'), suffix:'/100', animDelay:'0s'}),
+              color:(scoreColors[decision?decision.riskLevel:'']||'#9ca3af'), suffix:'/100', animDelay:'0s'}),
             React.createElement(MetricCard, {label:'Conflicts', value:conflicts.length, icon:'⚠️',
-              color:conflicts.length>3?'#ef4444':conflicts.length>0?'#f59e0b':'#10b981', animDelay:'0.08s'}),
+              color:conflicts.length>3?'#dc2626':conflicts.length>0?'#d97706':'#059669', animDelay:'0.08s'}),
             React.createElement(MetricCard, {label:'Confidence', value:Math.round((decision?decision.confidence:0)*100), icon:'🧠',
-              color:'#8b5cf6', suffix:'%', animDelay:'0.16s'}),
+              color:'#7c3aed', suffix:'%', animDelay:'0.16s'}),
             React.createElement(MetricCard, {label:'Medications', value:selectedPatient?selectedPatient.medications?selectedPatient.medications.length:0:0, icon:'💊',
-              color:'#3b82f6', animDelay:'0.24s'})
+              color:'#4f46e5', animDelay:'0.24s'})
           )
         ));
       }
@@ -1227,7 +1227,7 @@
         elements.push(React.createElement('div', {key:'empty', className:'glass-card rounded-2xl p-16 text-center animate-fade-in-scale'},
           React.createElement('div', {className:'text-5xl mb-4 animate-breathe'}, '🏥'),
           React.createElement('h2', {className:'text-2xl font-extrabold mb-2 gradient-text'}, 'Clinical Intelligence Command Center'),
-          React.createElement('p', {className:'text-slate-400 text-sm max-w-md mx-auto leading-relaxed'},
+          React.createElement('p', {className:'text-gray-500 text-sm max-w-md mx-auto leading-relaxed'},
             'Select a synthetic patient above to begin multi-agent clinical analysis. The system will detect conflicts, run debates, and generate risk scores.'),
           React.createElement('div', {className:'mt-6 flex justify-center'}, React.createElement(SafetyBadges))
         ));
@@ -1236,7 +1236,7 @@
       return React.createElement('div', {className:'space-y-5 animate-fade-in'}, elements);
     }
 
-    var scoreColors = {low:'#10b981', medium:'#f59e0b', high:'#ef4444', critical:'#7c3aed'};
+    var scoreColors = {low:'#059669', medium:'#d97706', high:'#dc2626', critical:'#7c3aed'};
 
     // ═══════════════════════════════════════════════════════
     // Decision View
@@ -1256,11 +1256,11 @@
         React.createElement('div', {className:'lg:col-span-2 glass-card rounded-xl p-6'},
           React.createElement('div', {className:'flex items-center gap-3 mb-3'},
             React.createElement('div', {className:'w-3 h-3 rounded-full ' +
-              (decision.urgency==='immediate'?'bg-red-500 pulse-dot':decision.urgency==='urgent'?'bg-amber-500':'bg-green-500')}),
-            React.createElement('span', {className:'text-xs uppercase tracking-wider text-slate-400 font-semibold'}, decision.urgency + ' priority'),
-            React.createElement('span', {className:'text-xs text-slate-600 ml-auto font-mono'}, 'Confidence: ' + Math.round(decision.confidence*100) + '%')
+              (decision.urgency==='immediate'?'bg-red-500 pulse-dot':decision.urgency==='urgent'?'bg-amber-500':'bg-emerald-500')}),
+            React.createElement('span', {className:'text-xs uppercase tracking-wider text-gray-500 font-semibold'}, decision.urgency + ' priority'),
+            React.createElement('span', {className:'text-xs text-gray-400 ml-auto font-mono'}, 'Confidence: ' + Math.round(decision.confidence*100) + '%')
           ),
-          React.createElement('p', {className:'text-sm leading-relaxed text-slate-300'}, decision.recommendation),
+          React.createElement('p', {className:'text-sm leading-relaxed text-gray-600'}, decision.recommendation),
           React.createElement(RiskBreakdown, {decision:decision})
         )
       ));
@@ -1271,12 +1271,12 @@
           React.createElement('h4', {className:'text-sm font-bold mb-4 flex items-center gap-2'}, '📋 Action Items'),
           React.createElement('div', {className:'space-y-2'},
             decision.actionItems.map(function(item, i) {
-              return React.createElement('div', {key:i, className:'flex items-start gap-3 p-3 rounded-lg bg-slate-800/30 border border-slate-700/30 animate-fade-in-left', style:{animationDelay:(i*0.06)+'s'}},
+              return React.createElement('div', {key:i, className:'flex items-start gap-3 p-3 rounded-xl bg-gray-50 border border-gray-200 animate-fade-in-left', style:{animationDelay:(i*0.06)+'s'}},
                 React.createElement('span', {className:'text-[10px] px-2 py-0.5 rounded-full font-bold border shrink-0 mt-0.5 ' +
-                  (item.priority===1?'bg-red-500/20 text-red-400 border-red-500/30':'bg-amber-500/20 text-amber-400 border-amber-500/30')}, 'P'+item.priority),
+                  (item.priority===1?'bg-red-50 text-red-700 border-red-200':'bg-amber-50 text-amber-700 border-amber-200')}, 'P'+item.priority),
                 React.createElement('div', {className:'flex-1 min-w-0'},
-                  React.createElement('div', {className:'text-sm font-medium'}, item.action),
-                  React.createElement('div', {className:'text-xs text-slate-500 mt-0.5'}, item.reason + ' • ' + item.urgency)
+                  React.createElement('div', {className:'text-sm font-medium text-gray-800'}, item.action),
+                  React.createElement('div', {className:'text-xs text-gray-400 mt-0.5'}, item.reason + ' • ' + item.urgency)
                 )
               );
             })
@@ -1288,7 +1288,7 @@
       if (decision.explanation) {
         elements.push(React.createElement('div', {key:'explain', className:'glass-card rounded-xl p-5 animate-fade-in-up', style:{animationDelay:'0.2s'}},
           React.createElement('h4', {className:'text-sm font-bold mb-3 flex items-center gap-2'}, '📝 Detailed Explanation'),
-          React.createElement('div', {className:'text-sm text-slate-300 leading-relaxed', style:{whiteSpace:'pre-line'}}, decision.explanation)
+          React.createElement('div', {className:'text-sm text-gray-600 leading-relaxed', style:{whiteSpace:'pre-line'}}, decision.explanation)
         ));
       }
 
@@ -1298,9 +1298,9 @@
           React.createElement('h4', {className:'text-sm font-bold mb-3 flex items-center gap-2'}, '🔍 Audit Trail'),
           React.createElement('div', {className:'space-y-1'},
             decision.auditTrail.map(function(entry, i) {
-              return React.createElement('div', {key:i, className:'flex items-center gap-3 text-xs py-1.5', style:{borderBottom:'1px solid rgba(30,41,59,0.5)'}},
-                React.createElement('span', {className:'text-slate-500 font-mono w-28 shrink-0'}, (entry.agent||'').replace('Agent', '')),
-                React.createElement('span', {className:'text-slate-400 flex-1'}, entry.summary)
+              return React.createElement('div', {key:i, className:'flex items-center gap-3 text-xs py-1.5', style:{borderBottom:'1px solid rgba(0,0,0,0.06)'}},
+                React.createElement('span', {className:'text-gray-400 font-mono w-28 shrink-0'}, (entry.agent||'').replace('Agent', '')),
+                React.createElement('span', {className:'text-gray-500 flex-1'}, entry.summary)
               );
             })
           )
@@ -1479,13 +1479,13 @@
             conflictElements.push(React.createElement('div', {key:'header', className:'flex items-center justify-between'},
               React.createElement('h3', {className:'text-lg font-bold flex items-center gap-2'},
                 '⚠️ Detected Conflicts',
-                React.createElement('span', {className:'text-sm font-normal text-slate-400'}, '(' + conflicts.length + ')')
+                React.createElement('span', {className:'text-sm font-normal text-gray-400'}, '(' + conflicts.length + ')')
               ),
               result.conflicts && result.conflicts.summary && React.createElement('div', {className:'flex gap-2'},
                 Object.entries(result.conflicts.summary).filter(function(e){return e[0]!=='total';}).filter(function(e){return e[1]>0;}).map(function(e) {
                   return React.createElement('span', {key:e[0], className:'flex items-center gap-1'},
                     React.createElement(SeverityBadge, {severity:e[0]}),
-                    React.createElement('span', {className:'text-slate-500 text-xs'}, '×'+e[1]));
+                    React.createElement('span', {className:'text-gray-400 text-xs'}, '×'+e[1]));
                 })
               )
             ));
@@ -1512,7 +1512,7 @@
             if (!selectedPatient) return React.createElement(EmptyState, {icon:'🔮', title:'Select a Patient', subtitle:'Choose a patient to run what-if simulations.'});
             return React.createElement('div', {className:'animate-fade-in'},
               React.createElement('h3', {className:'text-lg font-bold mb-4 flex items-center gap-2'}, '🔮 What-If Medication Simulator'),
-              React.createElement('p', {className:'text-xs text-slate-400 mb-5'}, 'Modify medications and instantly see how it affects the patient\'s risk profile and conflict count.'),
+              React.createElement('p', {className:'text-xs text-gray-400 mb-5'}, 'Modify medications and instantly see how it affects the patient\'s risk profile and conflict count.'),
               React.createElement(WhatIfSimulator, {patient:selectedPatient, onResult:setWhatIfResult})
             );
 
@@ -1539,18 +1539,18 @@
         // Main content
         React.createElement('main', {className:'main-with-sidebar min-h-screen pb-20 lg:pb-0'},
           // Top bar
-          React.createElement('header', {className:'sticky top-0 z-30 glass-strong', style:{borderBottom:'1px solid rgba(255,255,255,0.05)'}},
+          React.createElement('header', {className:'sticky top-0 z-30 glass-strong', style:{borderBottom:'1px solid rgba(0,0,0,0.06)'}},
             React.createElement('div', {className:'px-6 py-3 flex items-center justify-between'},
               // Mobile logo
               React.createElement('div', {className:'lg:hidden flex items-center gap-2'},
-                React.createElement('div', {className:'w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-sm'}, '🏥'),
+                React.createElement('div', {className:'w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-sm shadow-md shadow-indigo-200'}, '🏥'),
                 React.createElement('span', {className:'text-sm font-bold gradient-text'}, 'MEDCHAIN AI')
               ),
               React.createElement('div', {className:'hidden lg:block'}, React.createElement(SafetyBadges)),
               React.createElement('div', {className:'flex items-center gap-3'},
-                pipelineActive && React.createElement('span', {className:'text-[11px] text-blue-400 flex items-center gap-1.5'},
-                  React.createElement('span', {className:'w-1.5 h-1.5 rounded-full bg-blue-400 pulse-dot'}), 'Analysis Active'),
-                !demoActive && React.createElement('button', {onClick:runDemoMode, className:'lg:hidden px-3 py-1.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-xs text-blue-400 font-medium'}, '▶ Demo')
+                pipelineActive && React.createElement('span', {className:'text-[11px] text-indigo-600 flex items-center gap-1.5'},
+                  React.createElement('span', {className:'w-1.5 h-1.5 rounded-full bg-indigo-500 pulse-dot'}), 'Analysis Active'),
+                !demoActive && React.createElement('button', {onClick:runDemoMode, className:'lg:hidden px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-600 font-medium'}, '▶ Demo')
               )
             )
           ),
