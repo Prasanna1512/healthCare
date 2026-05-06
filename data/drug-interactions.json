@@ -20,7 +20,13 @@
     "fibrates": ["gemfibrozil", "fenofibrate"],
     "nitrates": ["nitroglycerin", "isosorbide_mononitrate", "isosorbide_dinitrate"],
     "pde5_inhibitors": ["sildenafil", "tadalafil", "vardenafil"],
-    "thiazolidinediones": ["pioglitazone", "rosiglitazone"]
+    "thiazolidinediones": ["pioglitazone", "rosiglitazone"],
+    "antiarrhythmics": ["amiodarone", "flecainide", "sotalol", "dronedarone"],
+    "corticosteroids": ["prednisone", "prednisolone", "dexamethasone", "hydrocortisone", "methylprednisolone"],
+    "thyroid_hormones": ["levothyroxine", "liothyronine"],
+    "bisphosphonates": ["alendronate", "risedronate", "zoledronic_acid", "ibandronate"],
+    "anticonvulsants": ["carbamazepine", "phenytoin", "valproic_acid", "lamotrigine", "levetiracetam"],
+    "benzodiazepines": ["diazepam", "lorazepam", "alprazolam", "clonazepam", "midazolam"]
   },
   "interactions": [
     {
@@ -122,6 +128,66 @@
       "effect": "Increased risk of statin-related myopathy and rhabdomyolysis",
       "recommendation": "Temporarily suspend statin during short-course macrolide therapy. Use azithromycin as alternative (minimal CYP3A4 inhibition). If combination needed, use pravastatin.",
       "evidence": "Pharmacokinetic studies, FDA guidance"
+    },
+    {
+      "drug1": "warfarin",
+      "drug2": "naproxen",
+      "severity": "high",
+      "severityScore": 8,
+      "mechanism": "Naproxen inhibits COX-1 and COX-2, impairing platelet aggregation and damaging GI mucosa. Warfarin prevents clot formation. Combined effects create dual hemorrhagic pathways. Naproxen's long half-life (12-17h) extends the duration of risk.",
+      "effect": "Major bleeding events including GI hemorrhage, epistaxis, hematuria, and increased bruising. Risk of intracranial hemorrhage in elderly patients.",
+      "recommendation": "AVOID combination. Use acetaminophen for pain management. If NSAID essential, use lowest dose for shortest duration with PPI co-therapy and weekly INR monitoring.",
+      "evidence": "FDA Black Box Warning on NSAIDs, PRECISION Trial, ACC/AHA Guidelines"
+    },
+    {
+      "drug1": "amiodarone",
+      "drug2": "warfarin",
+      "severity": "high",
+      "severityScore": 8,
+      "mechanism": "Amiodarone potently inhibits CYP2C9, the primary enzyme metabolizing the more active S-warfarin enantiomer. This increases warfarin plasma concentration by 30-50%, potentiating anticoagulant effect.",
+      "effect": "Supratherapeutic INR elevation with high risk of major hemorrhage. Effect may persist for months after amiodarone discontinuation due to its extremely long half-life (40-55 days).",
+      "recommendation": "Reduce warfarin dose by 30-50% when initiating amiodarone. Monitor INR twice weekly for first month, then weekly. Adjust dose to maintain target INR range.",
+      "evidence": "Sanoski & Bauman 2002, ACC/AHA Atrial Fibrillation Guidelines"
+    },
+    {
+      "drug1": "digoxin",
+      "drug2": "furosemide",
+      "severity": "moderate",
+      "severityScore": 6,
+      "mechanism": "Furosemide causes renal potassium and magnesium wasting. Hypokalemia increases myocardial sensitivity to digoxin by reducing competition for Na+/K+-ATPase binding sites, effectively increasing digoxin's pharmacodynamic effect.",
+      "effect": "Digoxin toxicity despite therapeutic serum levels — cardiac arrhythmias (ventricular ectopy, bigeminy, bidirectional VT), nausea, visual disturbances",
+      "recommendation": "Monitor potassium and magnesium levels closely. Maintain K+ > 4.0 mEq/L. Consider potassium supplementation or potassium-sparing diuretic. Check digoxin levels if symptoms develop.",
+      "evidence": "Pharmacology textbooks, ACC/AHA Heart Failure Guidelines"
+    },
+    {
+      "drug1": "lithium",
+      "drug2": "lisinopril",
+      "severity": "high",
+      "severityScore": 7,
+      "mechanism": "ACE inhibitors reduce GFR and decrease sodium delivery to the distal tubule, causing compensatory lithium reabsorption in the proximal tubule. This reduces lithium clearance by 25-35%, leading to accumulation.",
+      "effect": "Lithium toxicity — coarse tremor, ataxia, slurred speech, confusion, seizures, nephrogenic diabetes insipidus, and in severe cases irreversible renal and neurological damage",
+      "recommendation": "If combination necessary, reduce lithium dose by 25-30% and monitor lithium levels every 1-2 weeks until stable. Maintain adequate hydration and sodium intake. Consider ARB as alternative (similar but less pronounced risk).",
+      "evidence": "Finley et al. Pharmacotherapy 1996, DasGupta & Jefferson 1990"
+    },
+    {
+      "drug1": "paroxetine",
+      "drug2": "tramadol",
+      "severity": "high",
+      "severityScore": 8,
+      "mechanism": "Paroxetine is a potent CYP2D6 inhibitor and SSRI. Tramadol requires CYP2D6 for conversion to active metabolite (M1) and has inherent serotonergic activity via SNRI mechanism. Combined serotonergic effect plus altered tramadol metabolism creates unpredictable toxicity.",
+      "effect": "Serotonin syndrome — hyperthermia, agitation, myoclonus, hyperreflexia, autonomic instability. Also reduces tramadol analgesic efficacy due to blocked M1 formation, potentially leading to pain-driven dose escalation.",
+      "recommendation": "AVOID combination. Use non-serotonergic analgesic (morphine, oxycodone for severe pain; acetaminophen for mild). If serotonin syndrome suspected, discontinue both drugs and provide supportive care with cyproheptadine.",
+      "evidence": "FDA Safety Communication 2016, Beakley et al. Ochsner J 2015"
+    },
+    {
+      "drug1": "escitalopram",
+      "drug2": "warfarin",
+      "severity": "moderate",
+      "severityScore": 5,
+      "mechanism": "SSRIs deplete platelet serotonin stores needed for primary hemostasis. Escitalopram impairs platelet aggregation while warfarin inhibits coagulation factor synthesis, creating additive bleeding risk through independent mechanisms.",
+      "effect": "Increased risk of bleeding, particularly GI hemorrhage (2-3x baseline risk). Ecchymoses, epistaxis, and prolonged bleeding from minor injuries.",
+      "recommendation": "Monitor for signs of bleeding. Consider gastroprotection with PPI. Counsel patient on bleeding precautions. Check INR more frequently during SSRI initiation or dose changes.",
+      "evidence": "Schalekamp et al. Arch Intern Med 2008, ISTH bleeding risk guidelines"
     }
   ],
   "classInteractions": [
@@ -196,6 +262,33 @@
       "mechanism": "Certain opioids (tramadol, meperidine, fentanyl) have serotonergic activity. Combined with SSRIs, serotonin levels may reach dangerous thresholds.",
       "effect": "Risk of serotonin syndrome, especially with tramadol and meperidine",
       "recommendation": "Prefer opioids without serotonergic activity (morphine, oxycodone). Monitor for serotonin syndrome signs. Avoid tramadol + SSRI combination."
+    },
+    {
+      "class1": "nsaids",
+      "class2": "loop_diuretics",
+      "severity": "moderate",
+      "severityScore": 5,
+      "mechanism": "NSAIDs inhibit renal prostaglandin-mediated sodium excretion and reduce renal blood flow. This directly opposes the natriuretic and diuretic effects of loop diuretics, reducing their efficacy by 20-30%.",
+      "effect": "Reduced diuretic efficacy, fluid retention, worsening edema and heart failure. Risk of acute kidney injury from combined renal hemodynamic effects.",
+      "recommendation": "Avoid combination in heart failure patients. If NSAID essential, use lowest dose for shortest duration. Monitor weight, edema, and renal function. May need to increase diuretic dose."
+    },
+    {
+      "class1": "antiarrhythmics",
+      "class2": "anticoagulants",
+      "severity": "high",
+      "severityScore": 7,
+      "mechanism": "Amiodarone and other antiarrhythmics inhibit hepatic CYP enzymes (especially CYP2C9 and CYP3A4) responsible for anticoagulant metabolism. This increases anticoagulant plasma levels unpredictably.",
+      "effect": "Elevated INR with increased hemorrhagic risk. Effect onset may be delayed 1-2 weeks and persist for months after antiarrhythmic discontinuation.",
+      "recommendation": "Reduce anticoagulant dose by 30-50% when adding antiarrhythmic. Monitor coagulation parameters twice weekly initially. Consider DOAC as alternative to warfarin."
+    },
+    {
+      "class1": "fluoroquinolones",
+      "class2": "corticosteroids",
+      "severity": "moderate",
+      "severityScore": 5,
+      "mechanism": "Both fluoroquinolones and corticosteroids independently weaken tendon collagen structure. Fluoroquinolones chelate magnesium needed for collagen synthesis while corticosteroids inhibit fibroblast activity.",
+      "effect": "Significantly increased risk of tendon rupture, particularly Achilles tendon. Risk highest in patients over 60 years of age.",
+      "recommendation": "Avoid combination when possible, especially in elderly patients. Use alternative antibiotic class. If combination necessary, advise patient to avoid strenuous exercise and report tendon pain immediately."
     }
   ]
 }

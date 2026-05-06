@@ -188,5 +188,225 @@
     ],
     "allergies": ["penicillin", "codeine"],
     "notes": "POLYPHARMACY HIGH-RISK: 10 medications, 8 conditions, multiple prescribers. Multiple drug-drug and drug-condition interactions expected. CKD with NSAID use, hyperkalemia with ACE-I + spironolactone, elevated INR on warfarin + NSAID."
+  },
+  {
+    "id": "PT-007",
+    "source": "hospital_ehr",
+    "demographics": {
+      "name": "Dorothy Nakamura",
+      "age": 82,
+      "sex": "female",
+      "weight": 58,
+      "height": 152,
+      "ethnicity": "Japanese American"
+    },
+    "conditions": [
+      { "code": "I50", "name": "heart_failure", "status": "active", "diagnosedDate": "2018-05-12" },
+      { "code": "E11", "name": "type_2_diabetes", "status": "active", "diagnosedDate": "2014-09-08" },
+      { "code": "K25", "name": "peptic_ulcer", "status": "active", "diagnosedDate": "2024-02-14" },
+      { "code": "I10", "name": "hypertension", "status": "active", "diagnosedDate": "2010-03-20" },
+      { "code": "M81", "name": "osteoporosis", "status": "active", "diagnosedDate": "2019-11-15" }
+    ],
+    "medications": [
+      { "name": "pioglitazone", "dose": 30, "unit": "mg", "frequency": "once daily", "dailyDose": 30, "prescriber": "Dr. Tanaka" },
+      { "name": "ibuprofen", "dose": 600, "unit": "mg", "frequency": "three times daily", "dailyDose": 1800, "prescriber": "Dr. Martinez" },
+      { "name": "lisinopril", "dose": 10, "unit": "mg", "frequency": "once daily", "dailyDose": 10, "prescriber": "Dr. Tanaka" },
+      { "name": "metformin", "dose": 1000, "unit": "mg", "frequency": "twice daily", "dailyDose": 2000, "prescriber": "Dr. Patel" },
+      { "name": "furosemide", "dose": 40, "unit": "mg", "frequency": "once daily", "dailyDose": 40, "prescriber": "Dr. Tanaka" },
+      { "name": "digoxin", "dose": 0.125, "unit": "mg", "frequency": "once daily", "dailyDose": 0.125, "prescriber": "Dr. Tanaka" }
+    ],
+    "labResults": [
+      { "test": "BNP", "value": 320, "unit": "pg/mL", "date": "2025-10-15", "referenceRange": "< 100" },
+      { "test": "eGFR", "value": 55, "unit": "mL/min/1.73m2", "date": "2025-10-15", "referenceRange": "> 60" },
+      { "test": "HbA1c", "value": 7.8, "unit": "%", "date": "2025-10-15", "referenceRange": "< 7.0" },
+      { "test": "potassium", "value": 4.2, "unit": "mEq/L", "date": "2025-10-20", "referenceRange": "3.5-5.0" },
+      { "test": "digoxin_level", "value": 1.5, "unit": "ng/mL", "date": "2025-10-20", "referenceRange": "0.5-2.0" },
+      { "test": "albumin", "value": 3.1, "unit": "g/dL", "date": "2025-10-15", "referenceRange": "3.5-5.0" }
+    ],
+    "allergies": ["aspirin", "codeine"],
+    "notes": "DANGEROUS COMBINATION: Pioglitazone contraindicated in heart failure — causes fluid retention and pulmonary edema. NSAID use with active peptic ulcer history risks GI hemorrhage. Elderly patient at high fall risk with osteoporosis."
+  },
+  {
+    "id": "PT-008",
+    "source": "clinic_records",
+    "demographics": {
+      "name": "Ahmed Al-Rashid",
+      "age": 38,
+      "sex": "male",
+      "weight": 82,
+      "height": 175,
+      "ethnicity": "Middle Eastern"
+    },
+    "conditions": [
+      { "code": "F31", "name": "bipolar_disorder", "status": "active", "diagnosedDate": "2016-04-10" },
+      { "code": "M54.5", "name": "chronic_low_back_pain", "status": "active", "diagnosedDate": "2020-08-22" },
+      { "code": "F41.1", "name": "generalized_anxiety_disorder", "status": "active", "diagnosedDate": "2018-12-05" }
+    ],
+    "medications": [
+      { "name": "lithium", "dose": 900, "unit": "mg", "frequency": "twice daily", "dailyDose": 1800, "prescriber": "Dr. Hassan" },
+      { "name": "ibuprofen", "dose": 400, "unit": "mg", "frequency": "three times daily", "dailyDose": 1200, "prescriber": "Dr. Rivera" },
+      { "name": "paroxetine", "dose": 20, "unit": "mg", "frequency": "once daily", "dailyDose": 20, "prescriber": "Dr. Hassan" },
+      { "name": "tramadol", "dose": 100, "unit": "mg", "frequency": "twice daily", "dailyDose": 200, "prescriber": "Dr. Rivera" }
+    ],
+    "labResults": [
+      { "test": "lithium_level", "value": 0.9, "unit": "mEq/L", "date": "2025-11-05", "referenceRange": "0.6-1.2" },
+      { "test": "TSH", "value": 4.8, "unit": "mIU/L", "date": "2025-11-05", "referenceRange": "0.4-4.0" },
+      { "test": "creatinine", "value": 0.9, "unit": "mg/dL", "date": "2025-11-05", "referenceRange": "0.7-1.2" },
+      { "test": "CBC", "value": "normal", "unit": "", "date": "2025-11-05", "referenceRange": "normal" },
+      { "test": "hepatic_panel", "value": "normal", "unit": "", "date": "2025-11-05", "referenceRange": "normal" }
+    ],
+    "allergies": ["penicillin"],
+    "notes": "CRITICAL RISKS: Lithium + ibuprofen causes lithium accumulation and toxicity (NSAID reduces renal lithium clearance). Tramadol + paroxetine (SSRI) risks serotonin syndrome. Multiple prescribers unaware of each other's medications — psychiatrist and pain clinic not coordinating."
+  },
+  {
+    "id": "PT-009",
+    "source": "hospital_ehr",
+    "demographics": {
+      "name": "Patricia O'Brien",
+      "age": 61,
+      "sex": "female",
+      "weight": 75,
+      "height": 165,
+      "ethnicity": "Caucasian"
+    },
+    "conditions": [
+      { "code": "I48", "name": "atrial_fibrillation", "status": "active", "diagnosedDate": "2019-07-14" },
+      { "code": "M06.9", "name": "rheumatoid_arthritis", "status": "active", "diagnosedDate": "2015-03-22" },
+      { "code": "E78", "name": "hyperlipidemia", "status": "active", "diagnosedDate": "2017-11-30" },
+      { "code": "K21", "name": "gastroesophageal_reflux", "status": "active", "diagnosedDate": "2020-06-10" }
+    ],
+    "medications": [
+      { "name": "warfarin", "dose": 5, "unit": "mg", "frequency": "once daily", "dailyDose": 5, "prescriber": "Dr. Murphy" },
+      { "name": "naproxen", "dose": 500, "unit": "mg", "frequency": "twice daily", "dailyDose": 1000, "prescriber": "Dr. Brennan" },
+      { "name": "clopidogrel", "dose": 75, "unit": "mg", "frequency": "once daily", "dailyDose": 75, "prescriber": "Dr. Murphy" },
+      { "name": "omeprazole", "dose": 20, "unit": "mg", "frequency": "once daily", "dailyDose": 20, "prescriber": "Dr. Brennan" },
+      { "name": "simvastatin", "dose": 40, "unit": "mg", "frequency": "once daily", "dailyDose": 40, "prescriber": "Dr. Murphy" },
+      { "name": "gemfibrozil", "dose": 600, "unit": "mg", "frequency": "twice daily", "dailyDose": 1200, "prescriber": "Dr. Murphy" }
+    ],
+    "labResults": [
+      { "test": "INR", "value": 2.5, "unit": "", "date": "2025-11-20", "referenceRange": "2.0-3.0" },
+      { "test": "LDL", "value": 130, "unit": "mg/dL", "date": "2025-11-10", "referenceRange": "< 100" },
+      { "test": "triglycerides", "value": 280, "unit": "mg/dL", "date": "2025-11-10", "referenceRange": "< 150" },
+      { "test": "CRP", "value": 15, "unit": "mg/L", "date": "2025-11-10", "referenceRange": "< 3" },
+      { "test": "ESR", "value": 42, "unit": "mm/hr", "date": "2025-11-10", "referenceRange": "< 20" },
+      { "test": "CK", "value": 180, "unit": "U/L", "date": "2025-11-10", "referenceRange": "30-170" }
+    ],
+    "allergies": ["codeine", "sulfa"],
+    "notes": "TRIPLE THREAT: (1) Anticoagulant + NSAID = major bleeding risk, (2) Simvastatin + gemfibrozil = rhabdomyolysis risk, (3) Clopidogrel + omeprazole = reduced antiplatelet efficacy. Rheumatologist and cardiologist prescribing independently without coordination."
+  },
+  {
+    "id": "PT-010",
+    "source": "hospital_ehr",
+    "demographics": {
+      "name": "David Washington",
+      "age": 74,
+      "sex": "male",
+      "weight": 78,
+      "height": 175,
+      "ethnicity": "African American"
+    },
+    "conditions": [
+      { "code": "J45", "name": "asthma", "status": "active", "diagnosedDate": "1998-02-15" },
+      { "code": "I10", "name": "hypertension", "status": "active", "diagnosedDate": "2008-06-20" },
+      { "code": "E11", "name": "type_2_diabetes", "status": "active", "diagnosedDate": "2015-04-10" },
+      { "code": "N18.3", "name": "chronic_kidney_disease", "status": "active", "diagnosedDate": "2022-01-18" }
+    ],
+    "medications": [
+      { "name": "propranolol", "dose": 80, "unit": "mg", "frequency": "twice daily", "dailyDose": 160, "prescriber": "Dr. Adams" },
+      { "name": "theophylline", "dose": 300, "unit": "mg", "frequency": "twice daily", "dailyDose": 600, "prescriber": "Dr. Jackson" },
+      { "name": "ciprofloxacin", "dose": 500, "unit": "mg", "frequency": "twice daily", "dailyDose": 1000, "prescriber": "Dr. Adams" },
+      { "name": "lisinopril", "dose": 20, "unit": "mg", "frequency": "once daily", "dailyDose": 20, "prescriber": "Dr. Adams" },
+      { "name": "spironolactone", "dose": 25, "unit": "mg", "frequency": "once daily", "dailyDose": 25, "prescriber": "Dr. Adams" },
+      { "name": "metformin", "dose": 500, "unit": "mg", "frequency": "twice daily", "dailyDose": 1000, "prescriber": "Dr. Patel" }
+    ],
+    "labResults": [
+      { "test": "FEV1", "value": 62, "unit": "% predicted", "date": "2025-09-20", "referenceRange": "> 80" },
+      { "test": "potassium", "value": 5.4, "unit": "mEq/L", "date": "2025-11-15", "referenceRange": "3.5-5.0" },
+      { "test": "eGFR", "value": 42, "unit": "mL/min/1.73m2", "date": "2025-11-15", "referenceRange": "> 60" },
+      { "test": "HbA1c", "value": 7.5, "unit": "%", "date": "2025-11-15", "referenceRange": "< 7.0" },
+      { "test": "theophylline_level", "value": 16, "unit": "mcg/mL", "date": "2025-11-15", "referenceRange": "10-20" },
+      { "test": "creatinine", "value": 1.5, "unit": "mg/dL", "date": "2025-11-15", "referenceRange": "0.7-1.2" }
+    ],
+    "allergies": [],
+    "notes": "CRITICAL: Non-selective beta-blocker (propranolol) in asthma patient — can trigger fatal bronchospasm. Ciprofloxacin inhibits theophylline metabolism raising toxicity risk. Hyperkalemia developing from ACE-I + K-sparing diuretic combination."
+  },
+  {
+    "id": "PT-011",
+    "source": "clinic_records",
+    "demographics": {
+      "name": "Lisa Fernandez",
+      "age": 29,
+      "sex": "female",
+      "weight": 62,
+      "height": 160,
+      "ethnicity": "Hispanic"
+    },
+    "conditions": [
+      { "code": "E11", "name": "type_2_diabetes", "status": "active", "diagnosedDate": "2024-03-15" },
+      { "code": "F32", "name": "major_depressive_disorder", "status": "active", "diagnosedDate": "2022-07-20" },
+      { "code": "I82.4", "name": "deep_vein_thrombosis", "status": "active", "diagnosedDate": "2025-09-01" },
+      { "code": "E03", "name": "hypothyroidism", "status": "active", "diagnosedDate": "2021-05-12" }
+    ],
+    "medications": [
+      { "name": "metformin", "dose": 500, "unit": "mg", "frequency": "twice daily", "dailyDose": 1000, "prescriber": "Dr. Lopez" },
+      { "name": "escitalopram", "dose": 20, "unit": "mg", "frequency": "once daily", "dailyDose": 20, "prescriber": "Dr. Chen" },
+      { "name": "warfarin", "dose": 5, "unit": "mg", "frequency": "once daily", "dailyDose": 5, "prescriber": "Dr. Gupta" },
+      { "name": "atorvastatin", "dose": 20, "unit": "mg", "frequency": "once daily", "dailyDose": 20, "prescriber": "Dr. Lopez" },
+      { "name": "clarithromycin", "dose": 500, "unit": "mg", "frequency": "twice daily", "dailyDose": 1000, "prescriber": "Dr. Lopez" },
+      { "name": "levothyroxine", "dose": 75, "unit": "mcg", "frequency": "once daily", "dailyDose": 75, "prescriber": "Dr. Lopez" }
+    ],
+    "labResults": [
+      { "test": "HbA1c", "value": 6.8, "unit": "%", "date": "2025-11-01", "referenceRange": "< 7.0" },
+      { "test": "INR", "value": 2.2, "unit": "", "date": "2025-11-15", "referenceRange": "2.0-3.0" },
+      { "test": "TSH", "value": 3.2, "unit": "mIU/L", "date": "2025-11-01", "referenceRange": "0.4-4.0" },
+      { "test": "LDL", "value": 120, "unit": "mg/dL", "date": "2025-11-01", "referenceRange": "< 100" },
+      { "test": "D-dimer", "value": 0.8, "unit": "mg/L", "date": "2025-09-01", "referenceRange": "< 0.5" }
+    ],
+    "allergies": [],
+    "notes": "Young patient with new DVT on warfarin. Clarithromycin temporarily prescribed for sinus infection — potent CYP3A4 inhibitor increases atorvastatin levels 4-fold (rhabdomyolysis risk). SSRI + anticoagulant increases bleeding risk via impaired platelet function."
+  },
+  {
+    "id": "PT-012",
+    "source": "hospital_ehr",
+    "demographics": {
+      "name": "William Chang",
+      "age": 68,
+      "sex": "male",
+      "weight": 85,
+      "height": 173,
+      "ethnicity": "Chinese American"
+    },
+    "conditions": [
+      { "code": "I50", "name": "heart_failure", "status": "active", "diagnosedDate": "2017-09-25" },
+      { "code": "N18.3", "name": "chronic_kidney_disease", "status": "active", "diagnosedDate": "2019-03-12" },
+      { "code": "E11", "name": "type_2_diabetes", "status": "active", "diagnosedDate": "2011-08-04" },
+      { "code": "I48", "name": "atrial_fibrillation", "status": "active", "diagnosedDate": "2016-12-01" },
+      { "code": "K25", "name": "peptic_ulcer", "status": "active", "diagnosedDate": "2023-06-20" },
+      { "code": "I10", "name": "hypertension", "status": "active", "diagnosedDate": "2009-04-10" },
+      { "code": "M19", "name": "osteoarthritis", "status": "active", "diagnosedDate": "2014-07-18" }
+    ],
+    "medications": [
+      { "name": "digoxin", "dose": 0.25, "unit": "mg", "frequency": "once daily", "dailyDose": 0.25, "prescriber": "Dr. Liu" },
+      { "name": "amiodarone", "dose": 200, "unit": "mg", "frequency": "once daily", "dailyDose": 200, "prescriber": "Dr. Liu" },
+      { "name": "warfarin", "dose": 5, "unit": "mg", "frequency": "once daily", "dailyDose": 5, "prescriber": "Dr. Liu" },
+      { "name": "naproxen", "dose": 500, "unit": "mg", "frequency": "twice daily", "dailyDose": 1000, "prescriber": "Dr. Ortiz" },
+      { "name": "pioglitazone", "dose": 30, "unit": "mg", "frequency": "once daily", "dailyDose": 30, "prescriber": "Dr. Patel" },
+      { "name": "lisinopril", "dose": 10, "unit": "mg", "frequency": "once daily", "dailyDose": 10, "prescriber": "Dr. Liu" },
+      { "name": "spironolactone", "dose": 25, "unit": "mg", "frequency": "once daily", "dailyDose": 25, "prescriber": "Dr. Liu" },
+      { "name": "metformin", "dose": 1000, "unit": "mg", "frequency": "twice daily", "dailyDose": 2000, "prescriber": "Dr. Patel" },
+      { "name": "omeprazole", "dose": 40, "unit": "mg", "frequency": "once daily", "dailyDose": 40, "prescriber": "Dr. Ortiz" }
+    ],
+    "labResults": [
+      { "test": "BNP", "value": 650, "unit": "pg/mL", "date": "2025-11-20", "referenceRange": "< 100" },
+      { "test": "eGFR", "value": 32, "unit": "mL/min/1.73m2", "date": "2025-11-20", "referenceRange": "> 60" },
+      { "test": "HbA1c", "value": 8.5, "unit": "%", "date": "2025-11-20", "referenceRange": "< 7.0" },
+      { "test": "INR", "value": 3.8, "unit": "", "date": "2025-12-01", "referenceRange": "2.0-3.0" },
+      { "test": "potassium", "value": 5.8, "unit": "mEq/L", "date": "2025-11-25", "referenceRange": "3.5-5.0" },
+      { "test": "digoxin_level", "value": 2.3, "unit": "ng/mL", "date": "2025-12-01", "referenceRange": "0.5-2.0" },
+      { "test": "creatinine", "value": 2.1, "unit": "mg/dL", "date": "2025-11-20", "referenceRange": "0.7-1.2" },
+      { "test": "albumin", "value": 2.8, "unit": "g/dL", "date": "2025-11-20", "referenceRange": "3.5-5.0" }
+    ],
+    "allergies": ["penicillin", "sulfa", "codeine"],
+    "notes": "EXTREME RISK — WORST-CASE SCENARIO: 7 conditions, 9 medications, 3 prescribers. Expected conflicts: digoxin+amiodarone toxicity, NSAID+anticoagulant bleeding, pioglitazone worsening heart failure, NSAID+CKD renal damage, ACE-I+K-sparing hyperkalemia, NSAID+peptic ulcer GI bleed, NSAID+ACE-I renal risk. Demonstrates maximum conflict detection density for hackathon judges."
   }
 ]

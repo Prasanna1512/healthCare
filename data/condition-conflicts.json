@@ -131,6 +131,72 @@
       "mechanism": "PDE5 inhibitors cause systemic vasodilation via cGMP accumulation. In patients with baseline hypotension, further vasodilation can be catastrophic.",
       "effect": "Cardiovascular collapse, syncope, myocardial infarction, death",
       "recommendation": "CONTRAINDICATED in hypotension (SBP < 90 mmHg). Ensure hemodynamic stability before prescribing."
+    },
+    {
+      "drug": "ibuprofen",
+      "drugClass": "nsaids",
+      "condition": "heart_failure",
+      "conditionAliases": ["CHF", "congestive heart failure", "HF", "decompensated heart failure"],
+      "severity": "high",
+      "severityScore": 7,
+      "mechanism": "NSAIDs inhibit renal prostaglandin synthesis, causing sodium and water retention. In heart failure, this increases preload and afterload, directly counteracting the effects of diuretics and worsening cardiac output.",
+      "effect": "Acute decompensation of heart failure, pulmonary edema, hospitalization, and increased mortality. Blunts diuretic and ACE inhibitor efficacy.",
+      "recommendation": "AVOID NSAIDs in heart failure (all NYHA classes). Use acetaminophen for pain. If anti-inflammatory needed, consider short-course low-dose celecoxib with close monitoring of weight, edema, and renal function."
+    },
+    {
+      "drug": "digoxin",
+      "drugClass": null,
+      "condition": "chronic_kidney_disease",
+      "conditionAliases": ["CKD", "renal insufficiency", "kidney disease", "renal failure", "eGFR < 30"],
+      "severity": "high",
+      "severityScore": 7,
+      "mechanism": "Digoxin is primarily renally excreted (60-80%). Reduced GFR in CKD decreases digoxin clearance, leading to drug accumulation and toxicity. Electrolyte disturbances common in CKD (hyperkalemia, hypomagnesemia) further sensitize the myocardium.",
+      "effect": "Digoxin toxicity — nausea, vomiting, visual disturbances (yellow halos), cardiac arrhythmias including fatal ventricular fibrillation. Toxicity may occur even at 'therapeutic' doses.",
+      "recommendation": "Reduce dose to 0.0625-0.125 mg/day in CKD. Target serum level 0.5-0.9 ng/mL. Monitor levels, potassium, and magnesium regularly. Consider dose reduction with each 10 mL/min decline in eGFR."
+    },
+    {
+      "drug": "metformin",
+      "drugClass": null,
+      "condition": "chronic_kidney_disease",
+      "conditionAliases": ["CKD stage 3b", "CKD stage 4", "eGFR < 45", "moderate renal impairment"],
+      "severity": "moderate",
+      "severityScore": 6,
+      "mechanism": "Metformin is renally cleared. In moderate CKD (eGFR 30-45), reduced clearance leads to accumulation. While lactic acidosis is rare, CKD patients have impaired lactate clearance, compounding risk.",
+      "effect": "Increased risk of metformin-associated lactic acidosis (MALA), GI intolerance, and vitamin B12 deficiency with prolonged use",
+      "recommendation": "Reduce dose to maximum 1000 mg/day if eGFR 30-45 mL/min. Contraindicated if eGFR < 30. Monitor renal function every 3 months and reassess continued use. Consider SGLT2 inhibitor or DPP-4 inhibitor as alternative."
+    },
+    {
+      "drug": "ciprofloxacin",
+      "drugClass": "fluoroquinolones",
+      "condition": "epilepsy",
+      "conditionAliases": ["seizure disorder", "seizures", "convulsive disorder"],
+      "severity": "moderate",
+      "severityScore": 6,
+      "mechanism": "Fluoroquinolones inhibit GABA-A receptor binding in the CNS, lowering the seizure threshold. This effect is potentiated by concurrent use of NSAIDs and in patients with pre-existing seizure disorders.",
+      "effect": "Increased seizure frequency, breakthrough seizures despite adequate anticonvulsant therapy, risk of status epilepticus",
+      "recommendation": "Use alternative antibiotic class in patients with seizure history. If fluoroquinolone essential, use moxifloxacin (lower CNS penetration). Ensure anticonvulsant levels are therapeutic and monitor closely."
+    },
+    {
+      "drug": "prednisone",
+      "drugClass": "corticosteroids",
+      "condition": "type_2_diabetes",
+      "conditionAliases": ["diabetes mellitus", "diabetes", "T2DM", "DM2"],
+      "severity": "moderate",
+      "severityScore": 5,
+      "mechanism": "Corticosteroids increase hepatic gluconeogenesis, reduce peripheral glucose uptake, and induce insulin resistance. These effects directly antagonize diabetes management and can cause severe hyperglycemia.",
+      "effect": "Significant hyperglycemia (often 200-400+ mg/dL), may precipitate diabetic ketoacidosis or hyperosmolar state. Destabilizes glycemic control for weeks after course completion.",
+      "recommendation": "If corticosteroid necessary, increase glucose monitoring to 4x daily. Pre-emptively increase insulin or add short-acting insulin. Anticipate 30-50% increase in insulin requirements. Use lowest effective dose for shortest duration."
+    },
+    {
+      "drug": "spironolactone",
+      "drugClass": "potassium_sparing_diuretics",
+      "condition": "chronic_kidney_disease",
+      "conditionAliases": ["CKD", "renal insufficiency", "kidney disease", "eGFR < 45"],
+      "severity": "high",
+      "severityScore": 8,
+      "mechanism": "In CKD, potassium excretion is already impaired due to reduced nephron mass. Spironolactone further blocks aldosterone-mediated potassium secretion in the collecting duct, creating dangerous potassium accumulation.",
+      "effect": "Life-threatening hyperkalemia — muscle weakness, paralysis, cardiac conduction abnormalities, ventricular fibrillation, cardiac arrest",
+      "recommendation": "If used in CKD (e.g., for heart failure benefit), start at 12.5 mg every other day. Monitor potassium within 3 days of initiation and weekly for first month. Discontinue if K+ > 5.5 mEq/L. Avoid concurrent potassium supplements."
     }
   ]
 }

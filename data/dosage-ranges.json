@@ -35,6 +35,25 @@
     "prednisone": { "min": 5, "max": 60, "unit": "mg/day", "typical": 20, "notes": "Taper gradually after prolonged use" },
     "gabapentin": { "min": 300, "max": 3600, "unit": "mg/day", "typical": 900, "notes": "Three times daily, reduce in renal impairment" },
     "albuterol": { "min": 2, "max": 32, "unit": "mg/day", "typical": 8, "notes": "Usually inhaled — oral dosing listed" },
-    "insulin_glargine": { "min": 10, "max": 80, "unit": "units/day", "typical": 20, "notes": "Weight-based: 0.2-0.4 units/kg/day initial" }
+    "insulin_glargine": { "min": 10, "max": 80, "unit": "units/day", "typical": 20, "notes": "Weight-based: 0.2-0.4 units/kg/day initial" },
+    "amiodarone": { "min": 100, "max": 400, "unit": "mg/day", "typical": 200, "notes": "Loading dose 800-1600mg/day for 1-3 weeks, then maintenance 200-400mg" },
+    "paroxetine": { "min": 10, "max": 60, "unit": "mg/day", "typical": 20, "notes": "Start 10-20mg, titrate q1 week. Max 40mg in elderly. Potent CYP2D6 inhibitor" },
+    "carbamazepine": { "min": 200, "max": 1600, "unit": "mg/day", "typical": 800, "notes": "Titrate slowly 200mg q3-7 days. Monitor levels 4-12 mcg/mL. Strong CYP3A4 inducer" },
+    "gemfibrozil": { "min": 600, "max": 1200, "unit": "mg/day", "typical": 1200, "notes": "600mg BID, 30 min before meals. Avoid with statins if possible" },
+    "valsartan": { "min": 40, "max": 320, "unit": "mg/day", "typical": 160, "notes": "Start 80-160mg QD. Max 320mg for heart failure" },
+    "diltiazem": { "min": 120, "max": 480, "unit": "mg/day", "typical": 240, "notes": "Extended-release preferred. Avoid with beta-blockers in HF" },
+    "verapamil": { "min": 120, "max": 480, "unit": "mg/day", "typical": 240, "notes": "Extended-release preferred. Strong CYP3A4 and P-gp inhibitor" },
+    "morphine": { "min": 15, "max": 200, "unit": "mg/day", "typical": 30, "notes": "Highly variable. Start 15-30mg/day opioid-naive. Reduce in renal/hepatic impairment" },
+    "oxycodone": { "min": 10, "max": 160, "unit": "mg/day", "typical": 20, "notes": "Start 10-20mg/day opioid-naive. Reduce in hepatic impairment" },
+    "phenytoin": { "min": 200, "max": 600, "unit": "mg/day", "typical": 300, "notes": "Nonlinear kinetics — small dose changes cause large level changes. Target 10-20 mcg/mL" },
+    "lamotrigine": { "min": 25, "max": 400, "unit": "mg/day", "typical": 200, "notes": "Titrate very slowly (risk of SJS). Halve dose with valproate. Double with carbamazepine" },
+    "hydrochlorothiazide": { "min": 12.5, "max": 50, "unit": "mg/day", "typical": 25, "notes": "12.5-25mg preferred. Higher doses add more side effects than efficacy" },
+    "alendronate": { "min": 5, "max": 70, "unit": "mg/week", "typical": 70, "notes": "70mg weekly or 10mg daily. Take fasting with full glass of water, remain upright 30 min" },
+    "rivaroxaban": { "min": 10, "max": 20, "unit": "mg/day", "typical": 20, "notes": "20mg QD with food for AF. 10mg QD for VTE prevention. Reduce if CrCl 15-50" },
+    "apixaban": { "min": 2.5, "max": 10, "unit": "mg/day", "typical": 10, "notes": "5mg BID for AF. Dose reduce to 2.5mg BID if 2 of: age≥80, weight≤60kg, Cr≥1.5" },
+    "methotrexate": { "min": 7.5, "max": 25, "unit": "mg/week", "typical": 15, "notes": "WEEKLY dosing — daily dosing is a fatal error. Always supplement with folic acid 1mg daily" },
+    "tacrolimus": { "min": 1, "max": 15, "unit": "mg/day", "typical": 5, "notes": "Narrow therapeutic index. Target trough 5-15 ng/mL depending on transplant type and time" },
+    "valproic_acid": { "min": 500, "max": 3000, "unit": "mg/day", "typical": 1000, "notes": "Target level 50-100 mcg/mL. Monitor LFTs and platelets. Teratogenic" },
+    "warfarin_loading": { "min": 2, "max": 10, "unit": "mg/day", "typical": 5, "notes": "Pharmacogenomic dosing (CYP2C9/VKORC1) recommended when available" }
   }
 }
